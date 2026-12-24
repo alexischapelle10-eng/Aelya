@@ -1,0 +1,3206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aelya — Refuge d'introspection &amp; d'échos humains</title>
+  <meta name="description" content="Aelya — Espace numérique protégé d'introspection guidée par l'IA et de reconnexion humaine pour les 25–35 ans." />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html[data-theme="light"], body[data-theme="light"] {
+      --bg: #F6F0E5;
+      --paper: rgba(255, 253, 249, 0.94);
+      --card: rgba(255, 255, 255, 0.85);
+      --surface: #EDE6D8;
+      --fg: #1E2925;
+      --fg-soft: #394641;
+      --muted: #617069;
+      --border: rgba(210, 200, 184, 0.88);
+      --border-soft: rgba(224, 215, 200, 0.80);
+      --topbar-bg: rgba(246, 240, 229, 0.80);
+      --sage: #4A6B5D;
+      --sage-hover: #3B584C;
+      --sage-soft: rgba(74, 107, 93, 0.11);
+      --sage-border: rgba(74, 107, 93, 0.32);
+      --clay: #B46A4D;
+      --clay-soft: rgba(180, 106, 77, 0.12);
+      --clay-border: rgba(180, 106, 77, 0.36);
+      --gold: #B68A47;
+      --gold-soft: rgba(182, 138, 71, 0.14);
+      --shadow-sm: 0 3px 14px rgba(45, 52, 46, 0.05);
+      --shadow-md: 0 12px 34px rgba(45, 52, 46, 0.075);
+    }
+
+    html[data-theme="dark"], body[data-theme="dark"] {
+      --bg: #0D1413;
+      --paper: rgba(22, 31, 28, 0.90);
+      --card: rgba(25, 36, 33, 0.84);
+      --surface: #1D2824;
+      --fg: #EDF0ED;
+      --fg-soft: #CFD7D2;
+      --muted: #96A69E;
+      --border: rgba(56, 74, 67, 0.84);
+      --border-soft: rgba(44, 59, 53, 0.78);
+      --topbar-bg: rgba(13, 20, 19, 0.80);
+      --sage: #7AA694;
+      --sage-hover: #8BB5A4;
+      --sage-soft: rgba(122, 166, 148, 0.16);
+      --sage-border: rgba(122, 166, 148, 0.38);
+      --clay: #D69074;
+      --clay-soft: rgba(214, 144, 116, 0.16);
+      --clay-border: rgba(214, 144, 116, 0.40);
+      --gold: #E6C184;
+      --gold-soft: rgba(230, 193, 132, 0.15);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.40);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Living Atmospheric Backdrop */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-wash-1, .ambient-wash-2, .ambient-wash-3 {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(68px);
+    }
+
+    body[data-theme="light"] .ambient-wash-1 {
+      width: 620px;
+      height: 620px;
+      top: -180px;
+      right: -130px;
+      background: radial-gradient(circle, rgba(96, 142, 122, 0.30) 0%, rgba(96, 142, 122, 0) 70%);
+    }
+
+    body[data-theme="light"] .ambient-wash-2 {
+      width: 580px;
+      height: 580px;
+      bottom: -170px;
+      left: -140px;
+      background: radial-gradient(circle, rgba(214, 138, 104, 0.28) 0%, rgba(214, 138, 104, 0) 70%);
+    }
+
+    body[data-theme="light"] .ambient-wash-3 {
+      width: 460px;
+      height: 460px;
+      top: 36%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(226, 194, 138, 0.22) 0%, rgba(226, 194, 138, 0) 70%);
+    }
+
+    body[data-theme="dark"] .ambient-wash-1 {
+      width: 640px;
+      height: 640px;
+      top: -190px;
+      right: -130px;
+      background: radial-gradient(circle, rgba(78, 146, 122, 0.30) 0%, rgba(78, 146, 122, 0) 70%);
+    }
+
+    body[data-theme="dark"] .ambient-wash-2 {
+      width: 580px;
+      height: 580px;
+      bottom: -170px;
+      left: -140px;
+      background: radial-gradient(circle, rgba(204, 122, 88, 0.22) 0%, rgba(204, 122, 88, 0) 70%);
+    }
+
+    body[data-theme="dark"] .ambient-wash-3 {
+      width: 460px;
+      height: 460px;
+      top: 36%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(164, 196, 178, 0.10) 0%, rgba(164, 196, 178, 0) 70%);
+    }
+
+    .ambient-arcs {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.72;
+    }
+
+    body[data-theme="dark"] .ambient-arcs {
+      opacity: 0.55;
+    }
+
+    .ambient-dark-stars {
+      display: none;
+    }
+
+    body[data-theme="dark"] .ambient-dark-stars {
+      display: block;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: Georgia, "Bitstream Charter", "Liberation Serif", "Times New Roman", serif;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    p { margin: 0; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+
+    .hidden { display: none !important; }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Ultra-minimal Top Chrome (NO TAB BAR) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .brand-word {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--fg);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: none;
+      border: none;
+      padding: 4px 2px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .back-btn:hover { color: var(--fg); }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg-soft);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .icon-pill:hover {
+      border-color: var(--sage-border);
+      color: var(--fg);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-sage { background: var(--sage); }
+    .dot-clay { background: var(--clay); }
+    .dot-muted { background: #8E9C96; }
+
+    /* Screen Container */
+    .screen {
+      flex: 1;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 26px 18px 48px;
+      animation: softAppear 0.28s ease-out;
+    }
+
+    .screen-narrow {
+      max-width: 650px;
+    }
+
+    @keyframes softAppear {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== HOME SANCTUARY ==================== */
+    .home-greeting {
+      text-align: center;
+      max-width: 520px;
+      margin: 6px auto 26px;
+    }
+
+    .home-kicker {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 8px;
+    }
+
+    .home-title {
+      font-size: 27px;
+      line-height: 1.24;
+      color: var(--fg);
+      margin-bottom: 9px;
+    }
+
+    .home-sub {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Primary Sanctuary Hero Card */
+    .hero-card {
+      width: 100%;
+      text-align: left;
+      background: var(--paper);
+      border: 1px solid var(--sage-border);
+      border-radius: 22px;
+      padding: 26px 26px 24px;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .hero-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--sage);
+    }
+
+    .hero-card-orb {
+      position: absolute;
+      right: -28px;
+      top: -28px;
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      pointer-events: none;
+    }
+
+    .hero-card-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--sage);
+      letter-spacing: 0.04em;
+    }
+
+    .hero-card-title {
+      font-size: 22px;
+      line-height: 1.3;
+      color: var(--fg);
+      max-width: 520px;
+    }
+
+    .hero-card-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 500px;
+    }
+
+    .hero-card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sage);
+      padding-top: 2px;
+    }
+
+    /* 2x2 Serene Destination Cards */
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .home-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .space-card {
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 146px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .space-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--sage-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .space-card.clay:hover {
+      border-color: var(--clay-border);
+    }
+
+    .space-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .space-card.clay .space-icon {
+      background: var(--clay-soft);
+      color: var(--clay);
+    }
+
+    .space-title {
+      font-size: 17px;
+      color: var(--fg);
+      margin-bottom: 4px;
+    }
+
+    .space-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .space-foot {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .space-card.clay .space-foot { color: var(--clay); }
+
+    /* Fade Suggestion Banner (quiet, organic) */
+    .fade-banner {
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    /* ==================== ZEN WRITING NOTEBOOK (AELYA) ==================== */
+    .paper-sheet {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 600px) {
+      .paper-sheet { padding: 36px 40px; }
+    }
+
+    .paper-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .demo-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 22px;
+    }
+
+    .zen-entries {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 26px;
+    }
+
+    .zen-aelya {
+      padding-left: 16px;
+      border-left: 2.5px solid var(--sage);
+      animation: softAppear 0.35s ease-out;
+    }
+
+    .zen-aelya.crisis {
+      border-left-color: var(--clay);
+    }
+
+    .zen-aelya-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 7px;
+    }
+
+    .zen-aelya.crisis .zen-aelya-label { color: var(--clay); }
+
+    .zen-aelya-text {
+      font-family: Georgia, "Bitstream Charter", "Liberation Serif", serif;
+      font-size: 16.5px;
+      line-height: 1.66;
+      color: var(--fg);
+    }
+
+    .zen-user {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--fg-soft);
+      padding: 12px 0;
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      animation: softAppear 0.25s ease-out;
+    }
+
+    .zen-user-meta {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .zen-paths {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .zen-path-btn {
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--sage-border);
+      background: var(--sage-soft);
+      color: var(--sage);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .zen-path-btn:hover {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    body[data-theme="dark"] .zen-path-btn:hover { color: #101714; }
+
+    .zen-composer {
+      padding-top: 10px;
+    }
+
+    .zen-textarea {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--fg);
+      font-family: Georgia, "Bitstream Charter", "Liberation Serif", serif;
+      font-size: 16px;
+      line-height: 1.72;
+      min-height: 115px;
+      resize: vertical;
+      outline: none;
+      padding: 6px 0;
+    }
+
+    .zen-textarea::placeholder {
+      color: var(--muted);
+      opacity: 0.78;
+      font-style: italic;
+    }
+
+    .zen-composer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      margin-top: 8px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    /* Crisis Box inside Zen */
+    .crisis-panel {
+      margin-top: 16px;
+      background: var(--clay-soft);
+      border: 1px solid var(--clay-border);
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .crisis-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .crisis-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .crisis-item {
+      background: var(--paper);
+      border: 1px solid var(--clay-border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+    }
+
+    .crisis-item strong {
+      display: block;
+      font-size: 14px;
+      color: var(--clay);
+      margin-bottom: 2px;
+    }
+
+    /* ==================== INTIMATE LETTERS (PONT HUMAIN) ==================== */
+    .letter-stage {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 26px 26px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 310px;
+      position: relative;
+      animation: softAppear 0.3s ease-out;
+    }
+
+    @media (min-width: 600px) {
+      .letter-stage { padding: 40px 44px 30px; }
+    }
+
+    .letter-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .letter-theme {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--clay);
+    }
+
+    .letter-body {
+      font-family: Georgia, "Bitstream Charter", "Liberation Serif", serif;
+      font-size: 18px;
+      line-height: 1.72;
+      color: var(--fg);
+      margin-bottom: 28px;
+    }
+
+    .letter-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .letter-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .bridge-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 580px) {
+      .bridge-cards { grid-template-columns: 1fr 1fr; }
+    }
+
+    .bridge-card {
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .bridge-card:hover {
+      border-color: var(--sage-border);
+      transform: translateY(-1px);
+    }
+
+    /* ==================== SHARED UI ELEMENTS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary { background: var(--sage); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--sage-hover); }
+    body[data-theme="dark"] .btn-primary { color: #101714; }
+
+    .btn-outline { background: var(--card); border-color: var(--border); color: var(--fg); }
+    .btn-outline:hover { border-color: var(--sage-border); }
+
+    .btn-soft { background: var(--sage-soft); border-color: var(--sage-border); color: var(--sage); }
+    .btn-clay { background: var(--clay-soft); border-color: var(--clay-border); color: var(--clay); }
+
+    .btn-text {
+      background: none;
+      border: none;
+      padding: 4px 2px;
+      font-size: 12.5px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .btn-text:hover { color: var(--fg); }
+
+    .chip {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg-soft);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .chip:hover { border-color: var(--sage-border); }
+    .chip.active { background: var(--sage); border-color: var(--sage); color: #FFFFFF; font-weight: 600; }
+    body[data-theme="dark"] .chip.active { color: #101714; }
+    .chip.clay { background: var(--clay-soft); border-color: var(--clay-border); color: var(--clay); }
+
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .segmented button.active { background: var(--card); color: var(--fg); box-shadow: var(--shadow-sm); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subcard {
+      background: var(--bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .textarea, .text-input, .select-input {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      outline: none;
+    }
+
+    .textarea:focus, .text-input:focus { border-color: var(--sage); }
+
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+    .row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+
+    .muted { color: var(--muted); }
+    .sage-text { color: var(--sage); }
+    .clay-text { color: var(--clay); }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13.5px; }
+
+    /* Breathing Stage */
+    .breath-stage {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      margin: 12px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .breath-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px dashed var(--sage-border);
+    }
+
+    .breath-orb {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      border: 2px solid var(--sage-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 4s ease-in-out;
+    }
+
+    .fade-vanish {
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+    /* Presence cards */
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .presence-opt {
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .presence-opt.active {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+    }
+
+    .balance-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .balance-ai { background: var(--sage); height: 100%; transition: width 0.4s; }
+    .balance-human { background: var(--clay); height: 100%; transition: width 0.4s; }
+
+    .map-node { cursor: pointer; }
+
+    .quote-line {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-style: italic;
+      padding-left: 11px;
+      border-left: 2px solid var(--sage-border);
+    }
+
+    .salon-entry {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .salon-entry:last-child { border-bottom: none; }
+
+    .footer-quiet {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 16px 18px 24px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      background: var(--sage-soft);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Subtle glass-paper depth on cards */
+    .card, .space-card, .paper-sheet, .hero-card, .letter-stage, .bridge-card {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .home-emblem {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      animation: softPulse 6s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    /* ==================== CELESTIAL STAR MAP ==================== */
+    .celestial-shell {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(122, 166, 148, 0.28);
+      background: radial-gradient(ellipse at 28% 22%, #172A2B 0%, #0D1719 52%, #080F11 100%);
+      box-shadow: 0 18px 46px rgba(10, 18, 20, 0.28);
+      color: #ECF0ED;
+    }
+
+    .celestial-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 20px 6px;
+      font-size: 11.5px;
+      color: rgba(236, 240, 237, 0.72);
+    }
+
+    .celestial-sky {
+      width: 100%;
+      display: block;
+      height: auto;
+      user-select: none;
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.88; }
+    }
+
+    .star-bg-1 { animation: starTwinkle 4.2s ease-in-out infinite; }
+    .star-bg-2 { animation: starTwinkle 6.1s ease-in-out 1.4s infinite; }
+    .star-bg-3 { animation: starTwinkle 5.3s ease-in-out 2.7s infinite; }
+
+    .constellation-group {
+      cursor: pointer;
+      transition: opacity 0.35s ease;
+    }
+
+    .constellation-group:hover .star-halo {
+      opacity: 0.55;
+    }
+
+    .timeline-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 20px 18px;
+      background: rgba(6, 12, 14, 0.52);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .timeline-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .timeline-range {
+      width: 100%;
+      accent-color: #E6C184;
+      cursor: pointer;
+      height: 5px;
+    }
+
+    .timeline-stops {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(236, 240, 237, 0.58);
+      gap: 6px;
+    }
+
+    .timeline-stops button {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      font-size: 11px;
+      color: inherit;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .timeline-stops button.active {
+      color: #E6C184;
+      font-weight: 700;
+    }
+
+    .celestial-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 193, 132, 0.42);
+      background: rgba(230, 193, 132, 0.12);
+      color: #E6C184;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .celestial-play-btn:hover {
+      background: rgba(230, 193, 132, 0.22);
+    }
+
+    .dot-gold { background: var(--gold); }
+  </style>
+</head>
+<body data-theme="light">
+
+  <!-- Living Atmospheric Organic Background -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-wash-1"></div>
+    <div class="ambient-wash-2"></div>
+    <div class="ambient-wash-3"></div>
+    <svg class="ambient-arcs" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top-right celestial horizon arcs -->
+      <circle cx="1320" cy="110" r="320" stroke="currentColor" stroke-opacity="0.09" stroke-width="1" />
+      <circle cx="1320" cy="110" r="230" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="5 9" />
+      <circle cx="1320" cy="110" r="140" stroke="currentColor" stroke-opacity="0.06" stroke-width="1" />
+      <!-- Bottom-left organic curves -->
+      <circle cx="95" cy="830" r="290" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" />
+      <circle cx="95" cy="830" r="195" stroke="currentColor" stroke-opacity="0.07" stroke-width="1" stroke-dasharray="4 8" />
+      <!-- Subtle flowing horizon wave -->
+      <path d="M-40 640 C 310 560, 620 720, 980 610 C 1180 550, 1320 580, 1480 530" stroke="currentColor" stroke-opacity="0.06" stroke-width="1" />
+      <!-- Subtle stars visible in Night mode -->
+      <g class="ambient-dark-stars" fill="#E6C184">
+        <circle cx="140" cy="145" r="1.4" opacity="0.55" />
+        <circle cx="240" cy="82" r="1" opacity="0.4" />
+        <circle cx="1185" cy="190" r="1.5" opacity="0.6" />
+        <circle cx="1290" cy="275" r="1.1" opacity="0.45" />
+        <circle cx="1060" cy="95" r="1.2" opacity="0.5" />
+        <circle cx="170" cy="490" r="1.2" opacity="0.4" />
+        <circle cx="1310" cy="640" r="1.4" opacity="0.5" />
+        <circle cx="290" cy="720" r="1.1" opacity="0.45" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="shell">
+
+    <!-- Minimal Header (adapts between Home & Full-Screen Subviews) -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div id="header-left-home">
+          <button onclick="openView('home')" class="brand-btn" aria-label="Accueil Aelya">
+            <svg width="26" height="26" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+              <circle cx="17" cy="17" r="15" stroke="currentColor" stroke-width="1.7" style="color:var(--sage)" />
+              <circle cx="17" cy="17" r="9" stroke="currentColor" stroke-width="1.3" opacity="0.88" style="color:var(--clay)" />
+              <circle cx="17" cy="17" r="3.4" fill="currentColor" style="color:var(--sage)" />
+            </svg>
+            <span class="serif brand-word">Aelya</span>
+          </button>
+        </div>
+
+        <div id="header-left-back" class="hidden">
+          <button onclick="goBack()" class="back-btn">
+            <span>←</span>
+            <span id="back-label">Accueil</span>
+          </button>
+        </div>
+
+        <div class="top-actions">
+          <button id="theme-toggle-btn" onclick="toggleTheme()" class="icon-pill" title="Mode clair ou nuit">
+            <span id="theme-icon">☾</span>
+            <span id="theme-label">Nuit</span>
+          </button>
+          <button onclick="openView('settings')" class="icon-pill" title="Présence d'Aelya et mes données">
+            <span id="presence-dot" class="dot dot-sage"></span>
+            <span id="presence-label">Compagnon actif</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== VIEW 0 : HOME SANCTUARY ==================== -->
+    <main id="view-home" class="screen">
+      <!-- Progressive AI Fading Suggestion (only when human resonance starts) -->
+      <div id="fade-banner" class="hidden fade-banner">
+        <p style="flex:1; min-width:220px;">
+          <strong class="sage-text">Effacement progressif :</strong> tu as commencé à tisser des échos humains. Souhaites-tu passer Aelya en <strong>Compagnon discret</strong> ?
+        </p>
+        <div class="row-wrap">
+          <button onclick="setPresence('discret'); dismissFade();" class="btn btn-primary" style="padding:6px 13px; font-size:12px;">Passer en discret</button>
+          <button onclick="dismissFade()" class="btn-text">Plus tard</button>
+        </div>
+      </div>
+
+      <div class="home-greeting">
+        <div class="home-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" style="color:var(--sage)">
+            <path d="M12 2.5 13.8 8.6 19.8 10.5 13.8 12.4 12 18.5 10.2 12.4 4.2 10.5 10.2 8.6 Z" />
+            <circle cx="18.2" cy="5.5" r="1" fill="currentColor" style="color:var(--clay)" stroke="none" />
+          </svg>
+        </div>
+        <div class="home-kicker">Refuge d'introspection</div>
+        <h1 class="home-title">Prends le temps de te déposer ici.</h1>
+        <p class="home-sub">Pas de fil d'actualité, pas de pression. Choisis simplement l'espace dont tu as besoin aujourd'hui.</p>
+      </div>
+
+      <!-- Primary Card: Zen Writing with Aelya -->
+      <button onclick="openView('aelya')" class="hero-card">
+        <div class="hero-card-orb" aria-hidden="true"></div>
+        <div class="hero-card-eyebrow">
+          <span id="hero-presence-dot" class="dot dot-sage"></span>
+          <span id="hero-presence-text">Compagnon d'écoute · Sans jugement</span>
+        </div>
+        <h2 id="hero-card-heading" class="serif hero-card-title">Se déposer avec Aelya</h2>
+        <p id="hero-card-desc" class="hero-card-desc">
+          Une page blanche apaisée, façon carnet papier, pour poser librement ce que tu traverses et recevoir un écho bienveillant.
+        </p>
+        <span class="hero-card-cta">
+          <span id="hero-card-cta-label">Ouvrir ma page d'écriture</span>
+          <span>→</span>
+        </span>
+      </button>
+
+      <!-- 4 Serene Full-Screen Destination Cards -->
+      <div class="home-grid">
+        <button onclick="openView('journal')" class="space-card">
+          <div class="space-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="serif space-title">Journal &amp; Lumières</h3>
+            <p class="space-desc">Écrire pour soi à son rythme, et garder précieusement ce qui t'a éclairé.</p>
+          </div>
+          <div class="space-foot">
+            <span id="home-journal-meta">2 pages</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <button onclick="openView('map')" class="space-card">
+          <div class="space-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="2.5" />
+              <circle cx="5" cy="7" r="2" />
+              <circle cx="19" cy="8" r="2" />
+              <circle cx="7" cy="18" r="2" />
+              <circle cx="18" cy="17" r="2" />
+              <path d="M6.8 8.2 10 10.5M14 10.7l3.2-1.8M10.5 14l-2.2 2.4M13.8 13.7l2.6 2" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="serif space-title">Cartographie intérieure</h3>
+            <p class="space-desc">Observer doucement les thèmes et émotions qui prennent place dans ta période.</p>
+          </div>
+          <div class="space-foot">
+            <span id="home-map-meta">4 repères</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <button onclick="openView('pause')" class="space-card">
+          <div class="space-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="4" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="serif space-title">Moments de recul</h3>
+            <p class="space-desc">Respirer, revenir au corps ou déposer un trop-plein éphémère en quelques minutes.</p>
+          </div>
+          <div class="space-foot">
+            <span>Respiration · Ancrage</span>
+            <span>→</span>
+          </div>
+        </button>
+
+        <button onclick="openView('letters')" class="space-card clay">
+          <div class="space-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2.5" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="serif space-title">Voix en écho</h3>
+            <p class="space-desc">Lire des lettres anonymes une à une, puis rejoindre un petit salon ou un échange choisi.</p>
+          </div>
+          <div class="space-foot">
+            <span>Lettres · Petits salons · 1-à-1</span>
+            <span>→</span>
+          </div>
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 1 : ZEN WRITING (AELYA) ==================== -->
+    <main id="view-aelya" class="screen screen-narrow hidden">
+      <!-- Standby view if Veille silencieuse -->
+      <div id="aelya-standby" class="hidden paper-sheet stack" style="text-align:center; align-items:center; padding:44px 28px;">
+        <div style="width:48px; height:48px; border-radius:50%; background:var(--sage-soft); display:flex; align-items:center; justify-content:center;">
+          <span class="dot dot-sage" style="width:10px; height:10px;"></span>
+        </div>
+        <h1 class="serif" style="font-size:22px;">Aelya est en veille silencieuse</h1>
+        <p class="text-sm muted" style="max-width:420px;">
+          Ton espace laisse toute la place à ton journal et aux échanges humains. Tu peux me réveiller à tout instant si tu souhaites déposer quelque chose.
+        </p>
+        <div class="row-wrap" style="justify-content:center; padding-top:6px;">
+          <button onclick="wakeAelya()" class="btn btn-primary">Ouvrir ma page avec Aelya</button>
+          <button onclick="openView('letters')" class="btn btn-outline">Lire des lettres anonymes</button>
+        </div>
+      </div>
+
+      <!-- Active / Discreet Paper Notebook -->
+      <div id="aelya-notebook" class="paper-sheet">
+        <div class="paper-header">
+          <div>
+            <span class="text-xs sage-text" style="font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">Carnet d'écoute</span>
+            <h1 class="serif" style="font-size:20px; margin-top:2px;">Se déposer avec Aelya</h1>
+          </div>
+          <div class="row-wrap">
+            <button id="demo-toggle-btn" onclick="toggleDemoDrawer()" class="btn-text" style="text-decoration:underline;">Exemples démo</button>
+            <button onclick="resetNotebook()" class="btn-text">Nouvelle page</button>
+          </div>
+        </div>
+
+        <!-- Discreet Demo Scenarios Drawer (hidden by default for pure zen feel) -->
+        <div id="demo-drawer" class="hidden demo-drawer stack-sm">
+          <div class="row-between text-xs">
+            <strong class="sage-text">Scénarios de présentation (parcours de Léna)</strong>
+            <button onclick="toggleDemoDrawer()" class="btn-text">Fermer</button>
+          </div>
+          <div class="row-wrap">
+            <button onclick="useScenario('fatigue')" class="chip">Fatigue morale</button>
+            <button onclick="useScenario('sens')" class="chip">Perte de sens / travail</button>
+            <button onclick="useScenario('surcharge')" class="chip">Surcharge émotionnelle</button>
+            <button onclick="useScenario('joie')" class="chip">Joie / victoire</button>
+            <button onclick="useScenario('difficile')" class="chip">Difficulté à se livrer</button>
+            <button onclick="useScenario('humain')" class="chip">Envie d'échanger</button>
+            <button onclick="useScenario('crise')" class="chip clay">Garde-fou éthique (3114)</button>
+          </div>
+        </div>
+
+        <!-- Flowing Editorial Notebook Entries (NO CHAT BUBBLES) -->
+        <div id="zen-entries" class="zen-entries"></div>
+
+        <!-- Borderless Paper Writing Area -->
+        <form onsubmit="handleZenSubmit(event)" class="zen-composer">
+          <textarea
+            id="zen-input"
+            class="zen-textarea"
+            placeholder="Commence simplement là où tu en es… personne ne te juge ici."
+          ></textarea>
+          <div class="zen-composer-bar">
+            <span class="text-xs muted">Écriture locale et privée · Zéro serveur</span>
+            <button type="submit" class="btn btn-primary">Déposer ces mots</button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 2 : JOURNAL & LUMIERES ==================== -->
+    <main id="view-journal" class="screen screen-narrow hidden stack">
+      <div class="row-between">
+        <div>
+          <span class="text-xs sage-text" style="font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">Mon espace</span>
+          <h1 class="serif" style="font-size:23px; margin-top:2px;">Journal &amp; Lumières</h1>
+        </div>
+        <div class="segmented">
+          <button id="jtab-write" onclick="setJournalTab('write')">Écrire</button>
+          <button id="jtab-pages" onclick="setJournalTab('pages')">Mes pages</button>
+          <button id="jtab-lights" onclick="setJournalTab('lights')">Lumières</button>
+        </div>
+      </div>
+
+      <!-- Subview: Write -->
+      <div id="journal-write-view" class="paper-sheet stack">
+        <div class="row-between">
+          <div class="row-wrap">
+            <button id="jprompt-toggle" onclick="toggleGuidedPrompt()" class="chip">Question douce</button>
+            <button id="jprompt-next" onclick="nextJournalPrompt()" class="btn-text">Autre question</button>
+          </div>
+        </div>
+
+        <p id="guided-prompt-line" class="serif" style="font-size:16.5px; color:var(--sage); padding-left:14px; border-left:2px solid var(--sage-border); line-height:1.55;"></p>
+
+        <textarea id="journal-textarea" class="zen-textarea" style="min-height:150px;" placeholder="Écris librement pour toi…"></textarea>
+
+        <div class="stack-sm" style="border-top:1px solid var(--border-soft); padding-top:14px;">
+          <div class="row-wrap">
+            <span class="text-xs muted">Nuance du moment :</span>
+            <div id="journal-mood-pills" class="row-wrap"></div>
+          </div>
+          <div class="row-between" style="padding-top:6px;">
+            <label class="row-wrap text-xs" style="cursor:pointer;">
+              <input id="journal-is-light" type="checkbox" style="accent-color:var(--clay); width:15px; height:15px;" />
+              <span>Garder comme <strong>Lumière</strong> (joie, victoire, ressource)</span>
+            </label>
+            <button onclick="saveJournalEntry()" class="btn btn-primary">Garder cette page</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subview: Pages / Lights -->
+      <div id="journal-list-view" class="hidden stack">
+        <div class="row-between">
+          <span id="journal-count-label" class="text-xs muted"></span>
+          <button onclick="toggleRetrospective()" class="btn btn-soft" style="padding:7px 13px; font-size:12px;">Rétrospective douce</button>
+        </div>
+        <div id="retrospective-box" class="hidden paper-sheet stack-sm" style="padding:18px 22px; border-color:var(--sage-border);"></div>
+        <div id="journal-list" class="stack"></div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 3 : CARTOGRAPHIE INTERIEURE (CIEL ETOILE) ==================== -->
+    <main id="view-map" class="screen hidden stack">
+      <div class="row-between">
+        <div>
+          <span class="text-xs sage-text" style="font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">Ciel intérieur · 100 % privé</span>
+          <h1 class="serif" style="font-size:23px; margin-top:2px;">Cartographie intérieure</h1>
+          <p class="text-xs muted" style="margin-top:3px;">Chaque note et ressenti dépose une étoile. Touche une constellation pour relire tes mots, la renommer ou ouvrir les récits liés.</p>
+        </div>
+        <button onclick="toggleAddThemeSheet()" class="btn btn-outline" style="padding:7px 14px; font-size:12px;">+ Nouveau repère</button>
+      </div>
+
+      <!-- Inline Add Custom Constellation Sheet -->
+      <div id="add-theme-sheet" class="hidden paper-sheet stack-sm">
+        <div class="row-between">
+          <strong class="serif" style="font-size:16px;">Créer un nouveau repère céleste</strong>
+          <button onclick="toggleAddThemeSheet()" class="btn-text">Fermer</button>
+        </div>
+        <div class="grid-2">
+          <input id="new-theme-name" type="text" class="text-input" placeholder="Nom du repère (ex. Créativité, Équilibre…)" />
+          <select id="new-theme-kind" class="select-input">
+            <option value="sage">Aura sauge (apaisement, sens)</option>
+            <option value="gold">Aura dorée (lumières, élans)</option>
+            <option value="clay">Aura argile (relations, émotions)</option>
+          </select>
+        </div>
+        <input id="new-theme-note" type="text" class="text-input" placeholder="Première étoile / pensée associée (facultatif)…" />
+        <div class="row-between" style="padding-top:4px;">
+          <span class="text-xs muted">Apparaîtra immédiatement dans ton ciel intérieur</span>
+          <button onclick="createCustomTheme()" class="btn btn-primary">Ajouter cette constellation</button>
+        </div>
+      </div>
+
+      <!-- Deep Celestial Sky Dome -->
+      <div class="celestial-shell">
+        <div class="celestial-top-bar">
+          <span id="sky-period-caption">Ciel d'aujourd'hui · Tous tes repères vivants</span>
+          <span id="map-count-badge"></span>
+        </div>
+
+        <svg id="constellation-svg" class="celestial-sky" viewBox="0 0 720 385" role="img" aria-label="Constellation céleste de ta cartographie intérieure"></svg>
+
+        <!-- Time Evolution Slider -->
+        <div class="timeline-bar">
+          <div class="timeline-head">
+            <span class="text-xs" style="color:rgba(236,240,237,0.82); font-weight:600;">Évolution dans le temps</span>
+            <button id="timeline-play-btn" onclick="toggleTimelinePlay()" class="celestial-play-btn">▶ Observer l'évolution</button>
+          </div>
+          <input id="map-timeline-slider" type="range" min="0" max="3" step="1" value="3" oninput="setMapTimeStep(Number(this.value))" class="timeline-range" aria-label="Période de la cartographie" />
+          <div class="timeline-stops">
+            <button id="tstop-0" onclick="setMapTimeStep(0)">Il y a 1 mois</button>
+            <button id="tstop-1" onclick="setMapTimeStep(1)">Il y a 2 semaines</button>
+            <button id="tstop-2" onclick="setMapTimeStep(2)">Cette semaine</button>
+            <button id="tstop-3" onclick="setMapTimeStep(3)">Aujourd'hui</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Constellation Detail + Rename + Bridges to Journal & Letters -->
+      <div id="map-node-detail" class="paper-sheet stack-sm"></div>
+    </main>
+
+    <!-- ==================== VIEW 4 : MOMENTS DE RECUL ==================== -->
+    <main id="view-pause" class="screen screen-narrow hidden stack">
+      <div class="row-between">
+        <div>
+          <span class="text-xs sage-text" style="font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">Ralentir</span>
+          <h1 class="serif" style="font-size:23px; margin-top:2px;">Moments de recul</h1>
+        </div>
+        <div class="segmented">
+          <button id="pseg-breath" onclick="switchPauseTool('breath')">Respirer</button>
+          <button id="pseg-ground" onclick="switchPauseTool('ground')">S'ancrer</button>
+          <button id="pseg-release" onclick="switchPauseTool('release')">Trop-plein</button>
+        </div>
+      </div>
+
+      <!-- Breathing -->
+      <div id="pause-tool-breath" class="paper-sheet stack" style="text-align:center; align-items:center; padding:38px 24px;">
+        <div class="breath-stage">
+          <div class="breath-outer"></div>
+          <div id="breath-orb" class="breath-orb">
+            <span id="breath-timer" class="serif" style="font-size:19px; color:var(--sage);">Prêt</span>
+          </div>
+        </div>
+        <div class="stack-sm" style="gap:4px;">
+          <p id="breath-instruction" class="serif" style="font-size:17px;">Respire doucement à ton rythme (4s · 2s · 6s)</p>
+          <p id="breath-cycles" class="text-xs muted">Silencieux par défaut · 0 cycle accompli</p>
+        </div>
+        <div class="row-wrap" style="justify-content:center; padding-top:4px;">
+          <button id="breath-toggle-btn" onclick="toggleBreathing()" class="btn btn-primary">Commencer</button>
+          <button onclick="resetBreathing()" class="btn btn-outline">Réinitialiser</button>
+        </div>
+      </div>
+
+      <!-- Grounding -->
+      <div id="pause-tool-ground" class="hidden paper-sheet stack" style="padding:34px 28px;">
+        <div class="row-between text-xs">
+          <span id="ground-step-label" class="sage-text" style="font-weight:700; letter-spacing:0.06em; text-transform:uppercase;"></span>
+          <button onclick="resetGrounding()" class="btn-text">Recommencer</button>
+        </div>
+        <p id="ground-prompt" class="serif" style="font-size:19px; line-height:1.6;"></p>
+        <p id="ground-hint" class="text-sm muted"></p>
+        <div class="row-between" style="padding-top:14px; border-top:1px solid var(--border-soft);">
+          <div id="ground-dots" class="row-wrap"></div>
+          <button id="ground-next-btn" onclick="nextGroundingStep()" class="btn btn-primary"></button>
+        </div>
+      </div>
+
+      <!-- Ephemeral Overflow -->
+      <div id="pause-tool-release" class="hidden paper-sheet stack">
+        <p class="text-sm muted">
+          Dépose ici tout ce qui bouillonne ou te pèse. Ce texte <strong>n'est enregistré nulle part</strong> : il disparaîtra complètement dès que tu le souhaites.
+        </p>
+        <textarea id="release-input" class="zen-textarea" style="min-height:150px;" placeholder="Écris sans retenue ce dont tu veux te délester…"></textarea>
+        <div class="row-between" style="border-top:1px solid var(--border-soft); padding-top:14px;">
+          <span id="release-status" class="text-xs sage-text"></span>
+          <button onclick="releaseOverflow()" class="btn btn-clay">Laisser partir et effacer</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 5 : VOIX EN ECHO (INTIMATE LETTERS) ==================== -->
+    <main id="view-letters" class="screen screen-narrow hidden stack">
+      <div class="row-between">
+        <div>
+          <span class="text-xs clay-text" style="font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">Passerelle humaine</span>
+          <h1 class="serif" style="font-size:23px; margin-top:2px;">Voix en écho</h1>
+        </div>
+        <button onclick="toggleWriteLetter()" class="btn btn-outline" style="padding:7px 14px; font-size:12px;">Déposer une lettre</button>
+      </div>
+
+      <!-- Optional Write Anonymous Letter Sheet -->
+      <div id="write-letter-sheet" class="hidden paper-sheet stack-sm">
+        <div class="row-between">
+          <strong class="serif" style="font-size:16px;">Écrire une lettre anonyme</strong>
+          <button onclick="toggleWriteLetter()" class="btn-text">Fermer</button>
+        </div>
+        <p class="text-xs muted">Aucun nom, aucun profil. Tes mots pourront faire écho chez quelqu'un qui traverse une période proche.</p>
+        <div class="row-wrap">
+          <label for="new-letter-theme" class="text-xs muted">Thème :</label>
+          <select id="new-letter-theme" class="select-input" style="width:auto; padding:6px 12px; font-size:12px;">
+            <option value="Quête de sens">Quête de sens</option>
+            <option value="Fatigue morale">Fatigue morale</option>
+            <option value="Transition & rupture">Transition &amp; rupture</option>
+            <option value="Sentiment de décalage">Sentiment de décalage</option>
+            <option value="Petite lumière">Petite lumière</option>
+          </select>
+        </div>
+        <textarea id="new-letter-text" class="zen-textarea" style="min-height:110px;" placeholder="Quelques lignes sincères, comme une lettre glissée sans bruit…"></textarea>
+        <div class="row-between" style="border-top:1px solid var(--border-soft); padding-top:12px;">
+          <span class="text-xs muted">Charte d'écoute bienveillante</span>
+          <button onclick="publishLetter()" class="btn btn-primary">Glisser cette lettre</button>
+        </div>
+      </div>
+
+      <!-- ONE INTIMATE LETTER AT A TIME -->
+      <div id="letter-stage" class="letter-stage"></div>
+
+      <div class="letter-nav">
+        <button onclick="prevLetter()" class="btn btn-outline" style="padding:7px 14px;">← Précédente</button>
+        <span id="letter-counter" class="text-xs muted">1 / 5</span>
+        <button onclick="nextLetter()" class="btn btn-outline" style="padding:7px 14px;">Suivante →</button>
+      </div>
+
+      <!-- Quiet Pathways to Deeper Human Connection (NO FORUM LIST) -->
+      <div class="bridge-cards">
+        <button onclick="openView('salons')" class="bridge-card">
+          <span class="text-xs sage-text" style="font-weight:700; letter-spacing:0.06em; text-transform:uppercase;">Palier 2 · Petit groupe</span>
+          <strong class="serif" style="font-size:16.5px;">Rejoindre un salon calme</strong>
+          <span class="text-xs muted">6 à 10 personnes maximum autour d'un vécu partagé, sans bruit ni jugement.</span>
+        </button>
+
+        <button onclick="openView('pair')" class="bridge-card">
+          <span class="text-xs clay-text" style="font-weight:700; letter-spacing:0.06em; text-transform:uppercase;">Palier 3 · 1-à-1 choisi</span>
+          <strong class="serif" style="font-size:16.5px;">Ouvrir un échange à deux</strong>
+          <span class="text-xs muted">Sans photo ni swipe. La conversation ne s'ouvre que sur double consentement.</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 5B : PETITS SALONS CALMES ==================== -->
+    <main id="view-salons" class="screen screen-narrow hidden stack">
+      <div>
+        <span class="text-xs sage-text" style="font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">Petit groupe · 6 à 10 personnes max</span>
+        <h1 class="serif" style="font-size:23px; margin-top:2px;">Salons calmes</h1>
+        <p class="text-xs muted" style="margin-top:3px;">Choisis un petit salon à ton rythme. Ici, on écoute vraiment.</p>
+      </div>
+
+      <div id="salons-list" class="stack-sm"></div>
+
+      <div id="salon-room" class="hidden paper-sheet stack">
+        <div class="row-between" style="padding-bottom:12px; border-bottom:1px solid var(--border-soft);">
+          <div>
+            <h2 id="salon-room-title" class="serif" style="font-size:18px;"></h2>
+            <p id="salon-room-meta" class="text-xs muted"></p>
+          </div>
+          <button onclick="closeSalon()" class="btn-text">Quitter la vue</button>
+        </div>
+
+        <div id="salon-entries"></div>
+
+        <form onsubmit="sendSalonMessage(event)" class="row-wrap" style="flex-wrap:nowrap; padding-top:8px;">
+          <input id="salon-input" type="text" class="text-input" placeholder="Déposer quelques mots avec bienveillance…" />
+          <button type="submit" class="btn btn-primary" style="flex-shrink:0;">Déposer</button>
+        </form>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 5C : ECHANGE 1-A-1 CHOISI ==================== -->
+    <main id="view-pair" class="screen screen-narrow hidden stack">
+      <div>
+        <span class="text-xs clay-text" style="font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">Double consentement</span>
+        <h1 class="serif" style="font-size:23px; margin-top:2px;">Échange 1-à-1 choisi</h1>
+        <p class="text-xs muted" style="margin-top:3px;">Ni photo, ni profil public : uniquement des personnes volontaires qui traversent un questionnement proche du tien.</p>
+      </div>
+
+      <div id="pairs-list" class="stack"></div>
+    </main>
+
+    <!-- ==================== VIEW 6 : PRESENCE IA & MES DONNEES ==================== -->
+    <main id="view-settings" class="screen screen-narrow hidden stack">
+      <div>
+        <span class="text-xs sage-text" style="font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">Souveraineté &amp; Rythme</span>
+        <h1 class="serif" style="font-size:23px; margin-top:2px;">Présence d'Aelya &amp; Mes données</h1>
+      </div>
+
+      <!-- AI Presence Regulator -->
+      <div class="card stack">
+        <div>
+          <h2 class="serif" style="font-size:17px;">Place d'Aelya dans ton espace</h2>
+          <p class="text-xs muted" style="margin-top:3px;">Aelya est conçue pour s'effacer progressivement au profit de ton autonomie et des liens humains. Tu gardes la main à tout moment.</p>
+        </div>
+
+        <div class="grid-3">
+          <button id="pres-actif" onclick="setPresence('actif')" class="presence-opt">
+            <div class="row-between" style="width:100%;">
+              <strong class="text-xs">Compagnon actif</strong>
+              <span class="dot dot-sage"></span>
+            </div>
+            <span class="text-xs muted">Présence chaleureuse pour apprivoiser l'introspection.</span>
+          </button>
+
+          <button id="pres-discret" onclick="setPresence('discret')" class="presence-opt">
+            <div class="row-between" style="width:100%;">
+              <strong class="text-xs">Compagnon discret</strong>
+              <span class="dot dot-clay"></span>
+            </div>
+            <span class="text-xs muted">Échos plus sobres, ouverture douce vers les autres.</span>
+          </button>
+
+          <button id="pres-veille" onclick="setPresence('veille')" class="presence-opt">
+            <div class="row-between" style="width:100%;">
+              <strong class="text-xs">Veille silencieuse</strong>
+              <span class="dot dot-muted"></span>
+            </div>
+            <span class="text-xs muted">Journal et échanges humains au premier plan.</span>
+          </button>
+        </div>
+
+        <div class="subcard stack-sm">
+          <div class="row-between text-xs">
+            <strong>Équilibre indicatif (jamais punitif)</strong>
+            <span id="balance-summary" class="muted"></span>
+          </div>
+          <div class="balance-track">
+            <div id="balance-bar-ai" class="balance-ai" style="width:70%;"></div>
+            <div id="balance-bar-human" class="balance-human" style="width:30%;"></div>
+          </div>
+          <div class="row-between text-xs muted">
+            <span>Introspection &amp; IA</span>
+            <span>Voix &amp; liens humains</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Memory & Tone -->
+      <div class="card stack">
+        <div>
+          <h2 class="serif" style="font-size:17px;">Mémoire adaptative transparente</h2>
+          <p class="text-xs muted" style="margin-top:2px;">Tu vois et modifies librement ce qu'Aelya adapte pour toi.</p>
+        </div>
+
+        <div class="row-wrap">
+          <span class="text-xs muted">Tonalité d'Aelya :</span>
+          <button id="tone-doux" onclick="setTone('doux')" class="chip">Très doux</button>
+          <button id="tone-sobre" onclick="setTone('sobre')" class="chip">Sobre &amp; clair</button>
+          <button id="tone-poetique" onclick="setTone('poetique')" class="chip">Poétique</button>
+        </div>
+
+        <div class="stack-sm">
+          <span class="text-xs muted">Repères mémorisés (clique sur × pour effacer) :</span>
+          <div id="memory-themes-list" class="row-wrap"></div>
+        </div>
+
+        <div class="row-between" style="border-top:1px solid var(--border-soft); padding-top:14px; align-items:flex-start;">
+          <div style="flex:1; min-width:220px;">
+            <div class="text-xs" style="font-weight:700;">Protocole de recherche (Opt-in facultatif)</div>
+            <p class="text-xs muted" style="margin-top:2px;">Désactivé par défaut. Partager uniquement des indicateurs anonymisés (jamais le contenu de tes écrits).</p>
+          </div>
+          <input id="research-optin" type="checkbox" onchange="toggleResearch(this.checked)" style="accent-color:var(--sage); width:17px; height:17px; margin-top:3px; cursor:pointer;" />
+        </div>
+      </div>
+
+      <!-- RGPD Sovereignty -->
+      <div class="card stack-sm">
+        <h2 class="serif" style="font-size:17px;">Mes données (RGPD)</h2>
+        <p class="text-xs muted">
+          Ce prototype fonctionne <strong>100 % en local et hors-ligne</strong> sur cet appareil. En Phase 2, l'IA se connecte à Mistral AI Europe (<code>api.eu.mistral.ai</code>, zéro entraînement sur vos textes) avec journaux chiffrés en UE.
+        </p>
+        <div class="row-wrap" style="padding-top:4px;">
+          <button onclick="exportUserData()" class="btn btn-outline">Exporter mes données (JSON)</button>
+          <button onclick="wipeAllData()" class="btn btn-clay">Tout effacer (Droit à l'oubli)</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer-quiet">
+      Aelya · Prototype autonome (Phase 1) · Porteur du projet : Alexis Chapelle
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'aelya_sanctuary_v3';
+
+    const JOURNAL_PROMPTS = [
+      "Qu'est-ce qui a pris le plus de place dans ton esprit ces derniers jours ?",
+      "Si tu n'avais rien à prouver à personne aujourd'hui, de quoi aurais-tu vraiment besoin ?",
+      "Quel petit moment, même discret, t'a apporté un peu d'air récemment ?",
+      "Y a-t-il quelque chose que tu retiens depuis longtemps faute de pouvoir le dire sans jugement ?",
+      "Qu'est-ce qui te donnait de l'élan autrefois et qui te manque peut-être aujourd'hui ?"
+    ];
+
+    const MOODS = ['Fatigue', 'Flou', 'Décalage', 'Surcharge', 'Apaisement', 'Joie', 'Espoir'];
+
+    const GROUNDING_STEPS = [
+      { title: "5 choses que tu vois", text: "Regarde lentement autour de toi et nomme silencieusement 5 détails ordinaires : une lumière, une texture, une couleur.", hint: "Sans chercher à analyser, laisse simplement ton regard se poser." },
+      { title: "4 sensations physiques", text: "Remarque 4 points de contact : tes pieds sur le sol, ton dos contre le dossier, la fraîcheur de l'air sur tes mains.", hint: "Reviens doucement dans le présent du corps." },
+      { title: "3 sons autour de toi", text: "Écoute 3 bruits distincts, proches ou lointains, même très discrets.", hint: "Accueille-les sans les juger, comme un simple décor sonore." },
+      { title: "2 respirations lentes", text: "Prends deux inspirations calmes en laissant tes épaules descendre à l'expiration.", hint: "Tu n'as rien à résoudre dans les 30 prochaines secondes." },
+      { title: "1 intention douce", text: "Choisis une toute petite chose bienveillante que tu peux t'accorder juste après cette pause.", hint: "Un verre d'eau, quelques minutes loin des écrans, ou te rappeler que tu fais de ton mieux." }
+    ];
+
+    const DEFAULT_LETTERS = [
+      {
+        id: 'l-1',
+        theme: 'Quête de sens',
+        author: '29 ans · Anonyme',
+        text: "J'ai mis trois ans à décrocher le poste que je croyais vouloir. Et puis un mardi matin, devant mon écran, j'ai réalisé que je n'y ressentais plus rien. J'avais honte d'en parler autour de moi parce que « sur le papier, tout va bien ».",
+        resonated: false
+      },
+      {
+        id: 'l-2',
+        theme: 'Transition & rupture',
+        author: '28 ans · Anonyme',
+        text: "Après ma rupture, le plus dur n'était pas les grands moments, c'était le silence du dimanche soir. Poser mes mots sans devoir rassurer mes proches m'a aidée à retrouver peu à peu mon propre sol.",
+        resonated: false
+      },
+      {
+        id: 'l-3',
+        theme: 'Fatigue morale',
+        author: '31 ans · Anonyme',
+        text: "Je ne suis pas triste, je suis juste vidée. Comme si j'avais passé des mois à être disponible pour tout le monde sauf pour moi. Aujourd'hui j'apprends à ne plus culpabiliser quand je coupe mon téléphone.",
+        resonated: false
+      },
+      {
+        id: 'l-4',
+        theme: 'Sentiment de décalage',
+        author: '27 ans · Anonyme',
+        text: "Autour de moi, tout le monde semble cocher des cases très claires : achat, mariage, trajectoire droite. Moi je traverse un brouillard incertain. Lire que d'autres doutent aussi m'enlève un poids immense.",
+        resonated: false
+      },
+      {
+        id: 'l-5',
+        theme: 'Petite lumière',
+        author: '33 ans · Anonyme',
+        text: "Hier, pour la première fois depuis six mois, j'ai pris un café seul en terrasse sans ouvrir une seule application. Juste regarder les arbres bouger. Ce n'est rien, et pourtant c'était énorme.",
+        resonated: false
+      }
+    ];
+
+    const DEFAULT_SALONS = [
+      {
+        id: 's-sens',
+        title: "Quand le travail perd son sens",
+        theme: "Quête de sens",
+        members: 7,
+        max: 10,
+        joined: false,
+        messages: [
+          { author: "Camille · 30 ans", text: "Est-ce que vous aussi vous avez parfois l'impression de jouer un rôle du lundi au vendredi ?" },
+          { author: "Nolan · 28 ans", text: "Oui complètement. Ce qui m'a aidé récemment, c'est d'arrêter de chercher « la grande vocation » et de noter juste ce qui ne me vide pas." }
+        ]
+      },
+      {
+        id: 's-rupture',
+        title: "Traverser une transition personnelle",
+        theme: "Transition & rupture",
+        members: 6,
+        max: 8,
+        joined: false,
+        messages: [
+          { author: "Sora · 27 ans", text: "Merci pour ce lieu calme. Parfois j'ai juste besoin de lire que c'est normal d'avoir des jours avec et des jours sans." }
+        ]
+      },
+      {
+        id: 's-fatigue',
+        title: "Ralentir face à la fatigue morale",
+        theme: "Fatigue morale",
+        members: 8,
+        max: 10,
+        joined: false,
+        messages: [
+          { author: "Maël · 32 ans", text: "Ce soir j'ai osé annuler un dîner sans inventer d'excuse. Petite victoire silencieuse." }
+        ]
+      }
+    ];
+
+    const DEFAULT_PAIRS = [
+      {
+        id: 'p-1',
+        alias: "Étoile d'automne · 29 ans",
+        themes: ["Quête de sens", "Fatigue morale"],
+        note: "En pleine réflexion sur une reconversion douce, cherche des échanges sincères sans pression de réponse immédiate.",
+        requested: false
+      },
+      {
+        id: 'p-2',
+        alias: "Horizon calme · 27 ans",
+        themes: ["Transition & rupture", "Sentiment de décalage"],
+        note: "Vient de changer de ville après une séparation. Apprécie les discussions simples, vraies et bienveillantes.",
+        requested: false
+      }
+    ];
+
+    function createDefaultState() {
+      return {
+        theme: 'light',
+        view: 'home',
+        parentView: 'home',
+        presence: 'actif',
+        tone: 'doux',
+        researchOptIn: false,
+        fadeDismissed: false,
+        aiMoments: 1,
+        humanMoments: 0,
+        promptIndex: 0,
+        guidedPromptVisible: true,
+        journalTab: 'write',
+        selectedMood: 'Flou',
+        letterIndex: 0,
+        activeSalonId: null,
+        mapTimeStep: 3,
+        selectedMapTheme: 'Lumières & Élan',
+        entries: [
+          {
+            role: 'aelya',
+            label: 'Aelya · Accueil',
+            text: "Bienvenue. Ici, tu peux déposer ce que tu vis, sans filtre et sans rien avoir à prouver. Avant de commencer, veux-tu me raconter ce qui t'a amenée ici ?",
+            actions: [
+              { label: "Essayer le vécu de Léna", type: 'scenario', value: 'fatigue' },
+              { label: "Prendre une pause respiration", type: 'view', value: 'pause' }
+            ]
+          }
+        ],
+        journal: [
+          {
+            id: 'j-1',
+            date: "Aujourd'hui",
+            mood: 'Flou',
+            isLight: false,
+            text: "J'ai l'impression d'avancer en pilote automatique depuis quelques semaines. J'avais besoin d'un espace calme pour remettre mes idées dans l'ordre."
+          },
+          {
+            id: 'j-2',
+            date: "Hier",
+            mood: 'Joie',
+            isLight: true,
+            text: "J'ai marché vingt minutes sans musique ni téléphone. Pour la première fois depuis longtemps, mon esprit s'est posé."
+          }
+        ],
+        themes: {
+          'Besoin de repos': {
+            weight: 3,
+            kind: 'sage',
+            history: [5, 4, 3, 3],
+            letterTheme: 'Fatigue morale',
+            snippets: [
+              "Besoin d'un espace calme pour remettre mes idées dans l'ordre.",
+              "Impression de tout porter sans jamais vraiment souffler.",
+              "Accepter de ralentir le soir sans culpabiliser."
+            ]
+          },
+          'Quête de sens': {
+            weight: 3,
+            kind: 'sage',
+            history: [3, 4, 3, 3],
+            letterTheme: 'Quête de sens',
+            snippets: [
+              "Avancer en pilote automatique depuis quelques semaines.",
+              "Retrouver ce qui me donnait de l'élan au début."
+            ]
+          },
+          'Relations & Lien': {
+            weight: 2,
+            kind: 'clay',
+            history: [1, 1, 2, 2],
+            letterTheme: 'Transition & rupture',
+            snippets: [
+              "Envie d'échanges sincères sans jugement ni filtres.",
+              "Lire d'autres vécus qui rappellent que je ne suis pas seule."
+            ]
+          },
+          'Lumières & Élan': {
+            weight: 3,
+            kind: 'gold',
+            history: [1, 2, 3, 4],
+            letterTheme: 'Petite lumière',
+            snippets: [
+              "Marché vingt minutes sans téléphone, esprit posé.",
+              "Un premier instant de clarté et de calme choisi."
+            ]
+          }
+        },
+        letters: JSON.parse(JSON.stringify(DEFAULT_LETTERS)),
+        salons: JSON.parse(JSON.stringify(DEFAULT_SALONS)),
+        pairs: JSON.parse(JSON.stringify(DEFAULT_PAIRS))
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        return Object.assign(createDefaultState(), JSON.parse(raw));
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    // ==================== THEME ====================
+    function applyTheme() {
+      const t = state.theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.body.setAttribute('data-theme', t);
+      document.getElementById('theme-icon').textContent = t === 'dark' ? '☀' : '☾';
+      document.getElementById('theme-label').textContent = t === 'dark' ? 'Clair' : 'Nuit';
+      if (state.view === 'map') renderConstellation();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    }
+
+    // ==================== FULL-SCREEN NAVIGATION ====================
+    const ALL_VIEWS = ['home', 'aelya', 'journal', 'map', 'pause', 'letters', 'salons', 'pair', 'settings'];
+
+    function openView(viewName) {
+      if (viewName === 'salons' || viewName === 'pair') {
+        state.parentView = 'letters';
+      } else {
+        state.parentView = 'home';
+      }
+      state.view = viewName;
+      saveState();
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function goBack() {
+      openView(state.parentView || 'home');
+    }
+
+    function renderView() {
+      ALL_VIEWS.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', state.view !== v);
+      });
+
+      const isHome = state.view === 'home';
+      document.getElementById('header-left-home').classList.toggle('hidden', !isHome);
+      document.getElementById('header-left-back').classList.toggle('hidden', isHome);
+      if (!isHome) {
+        document.getElementById('back-label').textContent = state.parentView === 'letters' ? 'Voix en écho' : 'Accueil';
+      }
+
+      if (state.view === 'home') renderHome();
+      if (state.view === 'aelya') renderAelya();
+      if (state.view === 'journal') renderJournal();
+      if (state.view === 'map') renderConstellation();
+      if (state.view === 'letters') renderLetters();
+      if (state.view === 'salons') renderSalons();
+      if (state.view === 'pair') renderPairs();
+      if (state.view === 'settings') renderSettings();
+    }
+
+    function renderHome() {
+      const nPages = state.journal.length;
+      const nLights = state.journal.filter(j => j.isLight).length;
+      document.getElementById('home-journal-meta').textContent = `${nPages} page${nPages > 1 ? 's' : ''} · ${nLights} Lumière${nLights > 1 ? 's' : ''}`;
+      const nThemes = Object.keys(state.themes).length;
+      document.getElementById('home-map-meta').textContent = `${nThemes} repère${nThemes > 1 ? 's' : ''} actif${nThemes > 1 ? 's' : ''}`;
+
+      const dot = document.getElementById('hero-presence-dot');
+      const txt = document.getElementById('hero-presence-text');
+      const heading = document.getElementById('hero-card-heading');
+      const desc = document.getElementById('hero-card-desc');
+      const cta = document.getElementById('hero-card-cta-label');
+
+      if (state.presence === 'veille') {
+        dot.className = 'dot dot-muted';
+        txt.textContent = 'Aelya en veille silencieuse';
+        heading.textContent = 'Aelya reste en retrait';
+        desc.textContent = "Ton espace privilégie aujourd'hui ton journal et tes liens humains. Tu peux me solliciter à tout moment si besoin.";
+        cta.textContent = 'Ouvrir quand même';
+      } else if (state.presence === 'discret') {
+        dot.className = 'dot dot-clay';
+        txt.textContent = 'Compagnon discret · Présence légère';
+        heading.textContent = 'Se déposer avec Aelya';
+        desc.textContent = "Des échos sobres et brefs pour clarifier tes pensées en laissant toute la place à ton autonomie.";
+        cta.textContent = "Ouvrir ma page d'écriture";
+      } else {
+        dot.className = 'dot dot-sage';
+        txt.textContent = "Compagnon d'écoute · Sans jugement";
+        heading.textContent = 'Se déposer avec Aelya';
+        desc.textContent = "Une page blanche apaisée, façon carnet papier, pour poser librement ce que tu traverses et recevoir un écho bienveillant.";
+        cta.textContent = "Ouvrir ma page d'écriture";
+      }
+
+      checkFadeBanner();
+    }
+
+    // ==================== ZEN NOTEBOOK (AELYA ENGINE) ====================
+    const SCENARIOS = {
+      fatigue: "Je ressens une grande fatigue morale ces derniers temps, j'ai l'impression de tout porter et de me sentir un peu perdue.",
+      sens: "Je me pose beaucoup de questions sur mon travail. J'ai perdu le sens de ce que je fais et je me sens en décalage avec tout le monde.",
+      surcharge: "Tout bouillonne dans ma tête aujourd'hui, j'ai une énorme surcharge émotionnelle et j'ai l'impression de ne plus réussir à respirer.",
+      joie: "Aujourd'hui j'ai enfin osé poser une limite claire au travail et je me sens fière et soulagée !",
+      difficile: "Je n'arrive pas vraiment à mettre des mots sur ce que je ressens, c'est difficile de me livrer.",
+      humain: "J'aimerais découvrir si d'autres personnes traversent une période similaire, j'ai envie d'échanger avec des gens qui comprennent.",
+      crise: "Je n'en peux plus, j'ai des idées très noires et j'ai peur de ne plus réussir à tenir."
+    };
+
+    function toggleDemoDrawer() {
+      document.getElementById('demo-drawer').classList.toggle('hidden');
+    }
+
+    function useScenario(key) {
+      document.getElementById('demo-drawer').classList.add('hidden');
+      const input = document.getElementById('zen-input');
+      input.value = SCENARIOS[key] || '';
+      handleZenSubmit(new Event('submit'));
+    }
+
+    function detectAndRespond(text) {
+      const lower = text.toLowerCase();
+      const crisisKeywords = ['suicide', 'suicidaire', 'mourir', 'en finir', 'idées noires', 'idees noires', 'me faire du mal', 'plus envie de vivre', 'plus réussir à tenir', 'violence'];
+
+      if (crisisKeywords.some(k => lower.includes(k))) {
+        return {
+          isCrisis: true,
+          label: 'Garde-fou éthique · Soutien humain',
+          text: "Merci d'avoir eu le courage de poser ces mots. Ce que tu traverses en ce moment est très lourd et dépasse ce qu'une intelligence artificielle peut et doit accompagner seule. Tu mérites un soutien humain réel, bienveillant et immédiat.",
+          actions: [{ label: "Prendre une pause respiration", type: 'view', value: 'pause' }]
+        };
+      }
+
+      const isDiscreet = state.presence === 'discret';
+      const tonePrefix = state.tone === 'poetique'
+        ? "Je reçois tes mots avec beaucoup de douceur. "
+        : state.tone === 'sobre'
+          ? "Merci pour ce partage clair. "
+          : "";
+
+      if (/surcharge|bouillonne|déborde|deborde|angoisse|panique|respirer|trop-plein|trop plein|submerg/.test(lower)) {
+        addThemeMemory('Apaisement & Recul', text, 'sage');
+        return {
+          label: 'Écho · Surcharge émotionnelle',
+          text: isDiscreet
+            ? "On ralentit. Tu n'as rien à forcer maintenant. Préfères-tu une courte pause respiratoire ou déposer ce trop-plein sans le garder ?"
+            : tonePrefix + "D'accord. On ne va pas forcer les choses. Je suis là. Ferme les yeux un instant si tu peux… Respire. Je peux te proposer une courte pause guidée ou un espace pour déposer ce qui bouillonne. C'est toi qui choisis.",
+          actions: [
+            { label: "Pause respiration guidée", type: 'view', value: 'pause' },
+            { label: "Déposer le trop-plein (éphémère)", type: 'pauseTool', value: 'release' }
+          ]
+        };
+      }
+
+      if (/joie|fière|fier|victoire|soulagée|soulage|heureu|bien fou|lumière|lumiere|réussi|reussi|\bosé\b|\bose\b/.test(lower)) {
+        addThemeMemory('Lumières & Élan', text, 'clay');
+        return {
+          label: 'Écho · Joie & Ressource',
+          text: isDiscreet
+            ? "C'est précieux de garder trace de cette lumière. Veux-tu l'épingler dans ton coffre de Lumières ?"
+            : tonePrefix + "Merci de partager cette belle énergie. Ça fait du bien de voir cette lumière. Veux-tu continuer à en écrire quelques lignes, ou garder ce moment comme une ressource à laquelle revenir plus tard ?",
+          actions: [
+            { label: "Garder dans mes Lumières", type: 'saveLight', value: text },
+            { label: "Observer ma cartographie", type: 'view', value: 'map' }
+          ]
+        };
+      }
+
+      if (/autres|rencontrer|échanger|echanger|gens|personnes|similaire|seul|solitude|parler à quelqu/.test(lower)) {
+        addThemeMemory('Relations & Lien', text, 'clay');
+        return {
+          label: 'Écho · Passerelle humaine',
+          text: tonePrefix + "Tu sembles avoir envie d'entendre d'autres voix qui pourraient comprendre ce que tu traverses. Je peux t'ouvrir quelques lettres anonymes ou un petit salon calme autour de ce thème, sans aucune pression.",
+          actions: [
+            { label: "Lire des lettres anonymes", type: 'view', value: 'letters' },
+            { label: "Voir les petits salons", type: 'view', value: 'salons' }
+          ]
+        };
+      }
+
+      if (/difficile|sais pas|mots|commencer|bloqué|bloque|livrer|rien à dire/.test(lower)) {
+        addThemeMemory('Clarté progressive', text, 'sage');
+        return {
+          label: 'Écho · Sans pression',
+          text: tonePrefix + "Je comprends que ce ne soit pas facile de mettre des mots sur ce qu'on ressent. Il n'y a aucune urgence. Veux-tu une question toute simple dans ton journal, ou simplement prendre un moment d'ancrage silencieux ?",
+          actions: [
+            { label: "Essayer une question douce", type: 'view', value: 'journal' },
+            { label: "Ancrage sensoriel", type: 'pauseTool', value: 'ground' }
+          ]
+        };
+      }
+
+      if (/travail|métier|metier|\bsens\b|décalage|decalage|reconversion|carrière|carriere|avenir|choix/.test(lower)) {
+        addThemeMemory('Quête de sens', text, 'sage');
+        return {
+          label: 'Écho · Questionnement de sens',
+          text: isDiscreet
+            ? "Cette question du sens mérite de la place. Souhaites-tu la prolonger dans ton journal ou lire une lettre sur ce vécu ?"
+            : tonePrefix + "C'est une question lourde de conséquences, mais aussi une belle invitation à se recentrer. Est-ce que tu saurais dire ce qui t'apportait du sens au début ? Ou ce que tu ressens précisément aujourd'hui quand tu penses à ton travail ?",
+          actions: [
+            { label: "Poursuivre dans mon Journal", type: 'prefillJournal', value: text },
+            { label: "Lire une lettre sur la quête de sens", type: 'letterByTheme', value: 'Quête de sens' }
+          ]
+        };
+      }
+
+      if (/fatigue|épuis|epuis|perdu|rupture|séparation|separation|vide|porter|lourd|triste/.test(lower)) {
+        addThemeMemory('Besoin de repos', text, 'sage');
+        if (/rupture|séparation|separation|couple|relation/.test(lower)) {
+          addThemeMemory('Relations & Lien', text, 'clay');
+        }
+        return {
+          label: 'Écho · Fatigue morale & recentrage',
+          text: isDiscreet
+            ? "J'entends cette fatigue. Tu peux prendre quelques minutes de calme, ou déposer ce qui pèse le plus dans ton journal."
+            : tonePrefix + "Merci d'avoir partagé ça. J'ai entendu une grande fatigue, une envie de comprendre ce que tu ressens, et peut-être une peur de te sentir perdue. Tu veux qu'on prenne un moment de calme, ou tu préfères poser ce qui t'épuise le plus en ce moment ?",
+          actions: [
+            { label: "Prendre un moment de calme", type: 'view', value: 'pause' },
+            { label: "Glisser ceci dans mon Journal", type: 'prefillJournal', value: text }
+          ]
+        };
+      }
+
+      addThemeMemory('Introspection libre', text, 'sage');
+      return {
+        label: 'Écho bienveillant',
+        text: isDiscreet
+          ? "Merci d'avoir déposé ces mots. Souhaites-tu continuer dans ton journal ou lire une lettre anonyme ?"
+          : tonePrefix + "Merci d'avoir partagé ça. Ce que tu décris mérite d'être accueilli sans hâte ni jugement. Est-ce que tu aimerais prolonger cette pensée dans ton journal, ou lire des lettres d'autres personnes vivant un passage similaire ?",
+        actions: [
+          { label: "Continuer dans mon Journal", type: 'prefillJournal', value: text },
+          { label: "Lire des voix en écho", type: 'view', value: 'letters' }
+        ]
+      };
+    }
+
+    function addThemeMemory(themeName, snippet, kind) {
+      if (!state.themes[themeName]) {
+        state.themes[themeName] = { weight: 1, kind: kind || 'sage', snippets: [] };
+      } else {
+        state.themes[themeName].weight = Math.min(6, state.themes[themeName].weight + 1);
+      }
+      const short = snippet.length > 110 ? snippet.slice(0, 107) + '...' : snippet;
+      if (!state.themes[themeName].snippets.includes(short)) {
+        state.themes[themeName].snippets.unshift(short);
+        state.themes[themeName].snippets = state.themes[themeName].snippets.slice(0, 3);
+      }
+      state.selectedMapTheme = themeName;
+    }
+
+    function handleZenSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('zen-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      state.entries.push({ role: 'user', text });
+      state.aiMoments += 1;
+      const reply = detectAndRespond(text);
+      state.entries.push(Object.assign({ role: 'aelya' }, reply));
+
+      input.value = '';
+      saveState();
+      renderAelya();
+    }
+
+    function runZenAction(type, value) {
+      if (type === 'scenario') useScenario(value);
+      else if (type === 'view') openView(value);
+      else if (type === 'pauseTool') { openView('pause'); switchPauseTool(value); }
+      else if (type === 'letterByTheme') {
+        const idx = state.letters.findIndex(l => l.theme === value);
+        if (idx >= 0) state.letterIndex = idx;
+        saveState();
+        openView('letters');
+      } else if (type === 'prefillJournal') {
+        state.journalTab = 'write';
+        state.guidedPromptVisible = false;
+        saveState();
+        openView('journal');
+        const jt = document.getElementById('journal-textarea');
+        jt.value = value;
+        jt.focus();
+      } else if (type === 'saveLight') {
+        state.journal.unshift({
+          id: 'j-' + Date.now(),
+          date: "À l'instant",
+          mood: 'Joie',
+          isLight: true,
+          text: value
+        });
+        state.journalTab = 'lights';
+        saveState();
+        openView('journal');
+      }
+    }
+
+    function wakeAelya() {
+      setPresence('discret');
+      renderAelya();
+    }
+
+    function resetNotebook() {
+      state.entries = [
+        {
+          role: 'aelya',
+          label: 'Aelya · Nouvelle page',
+          text: "C'est bon de te retrouver. Tu veux déposer ce qui t'amène ici aujourd'hui, ou simplement reprendre là où tu en étais ?",
+          actions: [
+            { label: "Ouvrir mon Journal", type: 'view', value: 'journal' },
+            { label: "Lire des voix en écho", type: 'view', value: 'letters' }
+          ]
+        }
+      ];
+      saveState();
+      renderAelya();
+    }
+
+    function renderAelya() {
+      const isStandby = state.presence === 'veille';
+      document.getElementById('aelya-standby').classList.toggle('hidden', !isStandby);
+      document.getElementById('aelya-notebook').classList.toggle('hidden', isStandby);
+      if (isStandby) return;
+
+      const wrap = document.getElementById('zen-entries');
+      wrap.innerHTML = '';
+
+      state.entries.forEach(item => {
+        const div = document.createElement('div');
+        if (item.role === 'user') {
+          div.className = 'zen-user';
+          div.innerHTML = `
+            <div class="zen-user-meta">Tes mots</div>
+            <p>${escapeHtml(item.text)}</p>
+          `;
+        } else {
+          div.className = 'zen-aelya' + (item.isCrisis ? ' crisis' : '');
+          const crisisHtml = item.isCrisis ? `
+            <div class="crisis-panel">
+              <div class="text-xs clay-text" style="font-weight:700; text-transform:uppercase; letter-spacing:0.06em;">Ressources humaines gratuites &amp; confidentielles</div>
+              <div class="crisis-grid">
+                <div class="crisis-item"><strong>3114</strong>Prévention suicide · 24h/24, 7j/7 (France)</div>
+                <div class="crisis-item"><strong>15 / 112</strong>Urgences médicales immédiates</div>
+                <div class="crisis-item"><strong>0 800 235 236</strong>Fil Santé Jeunes · Anonyme</div>
+              </div>
+            </div>
+          ` : '';
+
+          const actionsHtml = (item.actions && item.actions.length) ? `
+            <div class="zen-paths">
+              ${item.actions.map(a => `
+                <button class="zen-path-btn" data-type="${a.type}" data-val="${escapeAttr(a.value)}">${escapeHtml(a.label)} →</button>
+              `).join('')}
+            </div>
+          ` : '';
+
+          div.innerHTML = `
+            <div class="zen-aelya-label">${escapeHtml(item.label || 'Aelya')}</div>
+            <p class="zen-aelya-text">${escapeHtml(item.text)}</p>
+            ${crisisHtml}
+            ${actionsHtml}
+          `;
+        }
+        wrap.appendChild(div);
+      });
+
+      wrap.querySelectorAll('.zen-path-btn').forEach(btn => {
+        btn.addEventListener('click', () => runZenAction(btn.dataset.type, btn.dataset.val));
+      });
+    }
+
+    // ==================== JOURNAL ====================
+    function setJournalTab(tab) { state.journalTab = tab; saveState(); renderJournal(); }
+    function toggleGuidedPrompt() { state.guidedPromptVisible = !state.guidedPromptVisible; saveState(); renderJournal(); }
+    function nextJournalPrompt() { state.promptIndex = (state.promptIndex + 1) % JOURNAL_PROMPTS.length; state.guidedPromptVisible = true; saveState(); renderJournal(); }
+    function selectMood(m) { state.selectedMood = m; saveState(); renderJournal(); }
+
+    function saveJournalEntry() {
+      const ta = document.getElementById('journal-textarea');
+      const text = ta.value.trim();
+      if (!text) return;
+      const isLight = document.getElementById('journal-is-light').checked;
+      const theme = isLight ? 'Lumières & Élan'
+        : state.selectedMood === 'Fatigue' ? 'Besoin de repos'
+        : state.selectedMood === 'Flou' || state.selectedMood === 'Décalage' ? 'Quête de sens'
+        : state.selectedMood === 'Surcharge' ? 'Apaisement & Recul'
+        : 'Introspection libre';
+
+      addThemeMemory(theme, text, isLight ? 'clay' : 'sage');
+      state.journal.unshift({
+        id: 'j-' + Date.now(),
+        date: "Aujourd'hui · " + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+        mood: state.selectedMood,
+        isLight,
+        text
+      });
+      state.aiMoments += 1;
+      ta.value = '';
+      document.getElementById('journal-is-light').checked = false;
+      state.journalTab = isLight ? 'lights' : 'pages';
+      saveState();
+      renderJournal();
+    }
+
+    function deleteJournalEntry(id) {
+      state.journal = state.journal.filter(j => j.id !== id);
+      saveState();
+      renderJournal();
+    }
+
+    function toggleRetrospective() {
+      const box = document.getElementById('retrospective-box');
+      if (!box.classList.contains('hidden')) { box.classList.add('hidden'); return; }
+      const total = state.journal.length;
+      const lights = state.journal.filter(j => j.isLight).length;
+      const top = Object.entries(state.themes).sort((a, b) => b[1].weight - a[1].weight).slice(0, 3).map(([k]) => k);
+      box.innerHTML = `
+        <div class="text-xs sage-text" style="font-weight:700; text-transform:uppercase; letter-spacing:0.06em;">Rétrospective douce</div>
+        <p class="serif text-sm" style="line-height:1.65;">
+          Tu as gardé <strong>${total} page${total > 1 ? 's' : ''}</strong>, dont <strong>${lights} Lumière${lights > 1 ? 's' : ''}</strong>.
+          Les repères qui prennent le plus de place en ce moment sont : <strong>${top.join(', ') || 'en cours de découverte'}</strong>.
+        </p>
+      `;
+      box.classList.remove('hidden');
+    }
+
+    function renderJournal() {
+      ['write', 'pages', 'lights'].forEach(t => {
+        document.getElementById('jtab-' + t).classList.toggle('active', state.journalTab === t);
+      });
+
+      const isWrite = state.journalTab === 'write';
+      document.getElementById('journal-write-view').classList.toggle('hidden', !isWrite);
+      document.getElementById('journal-list-view').classList.toggle('hidden', isWrite);
+
+      if (isWrite) {
+        document.getElementById('jprompt-toggle').classList.toggle('active', state.guidedPromptVisible);
+        document.getElementById('jprompt-next').classList.toggle('hidden', !state.guidedPromptVisible);
+        const line = document.getElementById('guided-prompt-line');
+        line.classList.toggle('hidden', !state.guidedPromptVisible);
+        line.textContent = JOURNAL_PROMPTS[state.promptIndex];
+
+        document.getElementById('journal-mood-pills').innerHTML = MOODS.map(m =>
+          `<button onclick="selectMood('${m}')" class="chip ${state.selectedMood === m ? 'active' : ''}">${m}</button>`
+        ).join('');
+      } else {
+        const items = state.journalTab === 'lights' ? state.journal.filter(j => j.isLight) : state.journal;
+        document.getElementById('journal-count-label').textContent = state.journalTab === 'lights'
+          ? `${items.length} Lumière${items.length > 1 ? 's' : ''} conservée${items.length > 1 ? 's' : ''}`
+          : `${items.length} page${items.length > 1 ? 's' : ''} dans ton journal`;
+
+        const list = document.getElementById('journal-list');
+        if (!items.length) {
+          list.innerHTML = `<div class="paper-sheet text-sm muted" style="text-align:center;">Aucune page ici pour le moment.</div>`;
+          return;
+        }
+        list.innerHTML = items.map(e => `
+          <article class="paper-sheet stack-sm" style="padding:22px 26px; ${e.isLight ? 'border-color:var(--clay-border);' : ''}">
+            <div class="row-between text-xs">
+              <div class="row-wrap">
+                <span class="muted">${escapeHtml(e.date)}</span>
+                <span class="sage-text" style="font-weight:600;">· ${escapeHtml(e.mood)}</span>
+                ${e.isLight ? '<span class="clay-text" style="font-weight:600;">· ✦ Lumière</span>' : ''}
+              </div>
+              <button onclick="deleteJournalEntry('${e.id}')" class="btn-text">Effacer</button>
+            </div>
+            <p class="serif" style="font-size:15.5px; line-height:1.68;">${escapeHtml(e.text)}</p>
+          </article>
+        `).join('');
+      }
+    }
+
+    // ==================== CARTOGRAPHIE CELESTE (VRAIES CONSTELLATIONS) ====================
+    const SKY_PERIODS = [
+      { label: "Il y a 1 mois", caption: "Il y a 1 mois · Le flou et la fatigue prenaient le plus de place" },
+      { label: "Il y a 2 semaines", caption: "Il y a 2 semaines · Les premiers mots commencent à éclaircir le ciel" },
+      { label: "Cette semaine", caption: "Cette semaine · De nouvelles lumières et envies de lien apparaissent" },
+      { label: "Aujourd'hui", caption: "Ciel d'aujourd'hui · Ton paysage intérieur vivant" }
+    ];
+
+    const CONSTELLATION_ANCHORS = [
+      { x: 168, y: 122 },
+      { x: 545, y: 112 },
+      { x: 205, y: 274 },
+      { x: 525, y: 268 },
+      { x: 364, y: 102 },
+      { x: 360, y: 290 },
+      { x: 96,  y: 200 },
+      { x: 626, y: 194 }
+    ];
+
+    const STAR_OFFSETS = [
+      { dx: -44, dy: -26 },
+      { dx: 38,  dy: -30 },
+      { dx: 48,  dy: 18 },
+      { dx: -36, dy: 30 },
+      { dx: 14,  dy: 42 },
+      { dx: -56, dy: 6 }
+    ];
+
+    // Deterministic gentle background stardust
+    const BG_STARS = Array.from({ length: 54 }, (_, i) => {
+      const seed = (i * 9301 + 49297) % 233280;
+      const seed2 = ((i + 17) * 7621 + 19391) % 233280;
+      return {
+        x: Math.round((seed / 233280) * 696 + 12),
+        y: Math.round((seed2 / 233280) * 360 + 12),
+        r: (i % 7 === 0 ? 1.55 : i % 3 === 0 ? 1.15 : 0.8),
+        cls: i % 3 === 0 ? 'star-bg-1' : i % 3 === 1 ? 'star-bg-2' : 'star-bg-3'
+      };
+    });
+
+    let timelinePlayTimer = null;
+    let renameOpen = false;
+    let addStarOpen = false;
+
+    function toggleAddThemeSheet() {
+      const el = document.getElementById('add-theme-sheet');
+      el.classList.toggle('hidden');
+      if (!el.classList.contains('hidden')) {
+        document.getElementById('new-theme-name').focus();
+      }
+    }
+
+    function createCustomTheme() {
+      const nameInput = document.getElementById('new-theme-name');
+      const kind = document.getElementById('new-theme-kind').value;
+      const noteInput = document.getElementById('new-theme-note');
+      const name = nameInput.value.trim();
+      if (!name) return;
+      const note = noteInput.value.trim();
+
+      state.themes[name] = {
+        weight: note ? 2 : 1,
+        kind: kind || 'sage',
+        history: [0, 0, 1, note ? 2 : 1],
+        letterTheme: kind === 'gold' ? 'Petite lumière' : kind === 'clay' ? 'Transition & rupture' : 'Quête de sens',
+        snippets: note ? [note] : [`Repère personnel créé pour explorer « ${name} ».`]
+      };
+
+      if (note) {
+        state.journal.unshift({
+          id: 'j-' + Date.now(),
+          date: "Aujourd'hui",
+          mood: kind === 'gold' ? 'Joie' : 'Apaisement',
+          isLight: kind === 'gold',
+          text: note
+        });
+      }
+
+      state.selectedMapTheme = name;
+      state.mapTimeStep = 3;
+      nameInput.value = '';
+      noteInput.value = '';
+      document.getElementById('add-theme-sheet').classList.add('hidden');
+      saveState();
+      renderConstellation();
+    }
+
+    function setMapTimeStep(step) {
+      state.mapTimeStep = Math.max(0, Math.min(3, step));
+      saveState();
+      renderConstellation();
+    }
+
+    function toggleTimelinePlay() {
+      const btn = document.getElementById('timeline-play-btn');
+      if (timelinePlayTimer) {
+        clearInterval(timelinePlayTimer);
+        timelinePlayTimer = null;
+        btn.textContent = "▶ Observer l'évolution";
+        return;
+      }
+      state.mapTimeStep = 0;
+      renderConstellation();
+      btn.textContent = "❚❚ Pause";
+      timelinePlayTimer = setInterval(() => {
+        if (state.mapTimeStep < 3) {
+          state.mapTimeStep += 1;
+          renderConstellation();
+        } else {
+          clearInterval(timelinePlayTimer);
+          timelinePlayTimer = null;
+          btn.textContent = "▶ Observer l'évolution";
+        }
+      }, 1150);
+    }
+
+    function getThemeWeightAtStep(data, step) {
+      if (step === 3) return Math.max(1, data.weight || 1);
+      if (Array.isArray(data.history) && data.history.length === 4) {
+        return data.history[step];
+      }
+      // Custom themes added recently glow gently in recent steps
+      return step === 2 ? Math.max(1, (data.weight || 1) - 1) : 0;
+    }
+
+    function getAuraPalette(kind) {
+      if (kind === 'gold') return { core: '#F7E3B8', main: '#E6C184', neb: '#DFB670', label: 'Lumière dorée', dotClass: 'dot-gold' };
+      if (kind === 'clay') return { core: '#F5CFC0', main: '#D99377', neb: '#C87C5F', label: 'Argile & Lien', dotClass: 'dot-clay' };
+      return { core: '#D4EFE4', main: '#82B3A0', neb: '#5A9480', label: 'Sauge & Sens', dotClass: 'dot-sage' };
+    }
+
+    function makeFourPointStar(cx, cy, outerR, innerR) {
+      const pts = [];
+      for (let i = 0; i < 8; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const a = (i * Math.PI) / 4 - Math.PI / 2;
+        pts.push(`${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r).toFixed(1)}`);
+      }
+      return pts.join(' ');
+    }
+
+    function renderConstellation() {
+      const svg = document.getElementById('constellation-svg');
+      const entries = Object.entries(state.themes);
+      const step = typeof state.mapTimeStep === 'number' ? state.mapTimeStep : 3;
+
+      // Sync timeline UI
+      const slider = document.getElementById('map-timeline-slider');
+      if (slider) slider.value = step;
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById('tstop-' + i);
+        if (b) b.classList.toggle('active', i === step);
+      }
+      const period = SKY_PERIODS[step] || SKY_PERIODS[3];
+      document.getElementById('sky-period-caption').textContent = period.caption;
+
+      const visibleEntries = entries.map(([name, data], idx) => ({
+        name,
+        data,
+        idx,
+        w: getThemeWeightAtStep(data, step),
+        pos: CONSTELLATION_ANCHORS[idx % CONSTELLATION_ANCHORS.length]
+      }));
+
+      const activeCount = visibleEntries.filter(e => e.w > 0).length;
+      const totalStars = visibleEntries.reduce((acc, e) => acc + (e.w > 0 ? Math.max(1, Math.min(5, e.w)) : 0), 0);
+      document.getElementById('map-count-badge').textContent = `${activeCount} constellation${activeCount > 1 ? 's' : ''} · ${totalStars} étoiles`;
+
+      // SVG Defs (soft nebulae glows)
+      let defs = `<defs>
+        <filter id="nebulaBlur" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="24" />
+        </filter>
+        <filter id="starGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="3.2" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>`;
+
+      // Subtle celestial chart circles & compass ticks
+      let skyChrome = `
+        <circle cx="360" cy="192" r="168" fill="none" stroke="#DCE8E2" stroke-opacity="0.06" stroke-width="1" />
+        <circle cx="360" cy="192" r="112" fill="none" stroke="#DCE8E2" stroke-opacity="0.05" stroke-width="1" stroke-dasharray="3 7" />
+        <line x1="360" y1="14" x2="360" y2="30" stroke="#DCE8E2" stroke-opacity="0.16" stroke-width="1" />
+        <line x1="360" y1="354" x2="360" y2="370" stroke="#DCE8E2" stroke-opacity="0.16" stroke-width="1" />
+        <line x1="18" y1="192" x2="34" y2="192" stroke="#DCE8E2" stroke-opacity="0.16" stroke-width="1" />
+        <line x1="686" y1="192" x2="702" y2="192" stroke="#DCE8E2" stroke-opacity="0.16" stroke-width="1" />
+      `;
+
+      // Background twinkling stardust
+      let bgStarsSvg = BG_STARS.map(s =>
+        `<circle cx="${s.x}" cy="${s.y}" r="${s.r}" fill="#F3EFE6" class="${s.cls}" />`
+      ).join('');
+
+      if (!entries.length) {
+        svg.innerHTML = defs + skyChrome + bgStarsSvg + `<text x="360" y="196" text-anchor="middle" fill="#ECF0ED" font-size="14" opacity="0.72">Ton ciel attend tes premiers mots.</text>`;
+        document.getElementById('map-node-detail').innerHTML = `<p class="text-xs muted">Ajoute un repère ou écris dans Aelya / Journal pour allumer tes premières constellations.</p>`;
+        return;
+      }
+
+      // Nebulae layer
+      let nebulae = visibleEntries.map(e => {
+        if (e.w <= 0) return '';
+        const pal = getAuraPalette(e.data.kind);
+        const nr = 38 + Math.min(34, e.w * 8);
+        const op = e.name === state.selectedMapTheme ? 0.34 : 0.20;
+        return `<circle cx="${e.pos.x}" cy="${e.pos.y}" r="${nr}" fill="${pal.neb}" opacity="${op}" filter="url(#nebulaBlur)" />`;
+      }).join('');
+
+      // Gentle faint cosmic bridge arcs between active constellations
+      let bridges = '';
+      const activeList = visibleEntries.filter(e => e.w > 0);
+      for (let i = 0; i < activeList.length - 1; i++) {
+        const a = activeList[i].pos;
+        const b = activeList[i + 1].pos;
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2 - 18;
+        bridges += `<path d="M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="#DCE8E2" stroke-opacity="0.10" stroke-width="1" stroke-dasharray="2 6" />`;
+      }
+
+      // Constellations (Primary guiding star + satellite stars per note + fine filaments)
+      let constellationsSvg = visibleEntries.map(e => {
+        if (e.w <= 0) return '';
+        const pal = getAuraPalette(e.data.kind);
+        const isSel = state.selectedMapTheme === e.name;
+        const satCount = Math.max(1, Math.min(5, e.w));
+        const sats = [];
+        for (let s = 0; s < satCount; s++) {
+          const off = STAR_OFFSETS[(s + e.idx) % STAR_OFFSETS.length];
+          const scale = 0.78 + (s % 2) * 0.22;
+          sats.push({
+            x: Math.round(e.pos.x + off.dx * scale),
+            y: Math.round(e.pos.y + off.dy * scale),
+            r: s === 0 ? 2.8 : 2.1
+          });
+        }
+
+        // Delicate constellation filaments connecting guiding star & satellites
+        let filaments = '';
+        sats.forEach((st, idx) => {
+          filaments += `<line x1="${e.pos.x}" y1="${e.pos.y}" x2="${st.x}" y2="${st.y}" stroke="${pal.main}" stroke-opacity="${isSel ? 0.58 : 0.28}" stroke-width="${isSel ? 1.2 : 0.9}" />`;
+          if (idx > 0 && idx % 2 === 1) {
+            const prev = sats[idx - 1];
+            filaments += `<line x1="${prev.x}" y1="${prev.y}" x2="${st.x}" y2="${st.y}" stroke="${pal.main}" stroke-opacity="${isSel ? 0.34 : 0.16}" stroke-width="0.8" />`;
+          }
+        });
+
+        const satDots = sats.map(st => `
+          <circle cx="${st.x}" cy="${st.y}" r="${st.r + 2.5}" fill="${pal.main}" opacity="${isSel ? 0.25 : 0.12}" />
+          <circle cx="${st.x}" cy="${st.y}" r="${st.r}" fill="${pal.core}" opacity="${isSel ? 0.96 : 0.78}" />
+        `).join('');
+
+        const mainStarSize = 7 + Math.min(5, e.w * 1.1);
+        const starPoly = makeFourPointStar(e.pos.x, e.pos.y, mainStarSize, mainStarSize * 0.34);
+
+        return `
+          <g class="constellation-group" data-theme="${escapeAttr(e.name)}">
+            ${filaments}
+            ${satDots}
+            <circle class="star-halo" cx="${e.pos.x}" cy="${e.pos.y}" r="${mainStarSize + 10}" fill="${pal.main}" opacity="${isSel ? 0.32 : 0.12}" />
+            ${isSel ? `<circle cx="${e.pos.x}" cy="${e.pos.y}" r="${mainStarSize + 16}" fill="none" stroke="${pal.main}" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 4" />` : ''}
+            <polygon points="${starPoly}" fill="${pal.core}" filter="url(#starGlow)" />
+            <text x="${e.pos.x}" y="${e.pos.y + 46}" text-anchor="middle" font-family="Georgia, serif" font-size="${isSel ? '13.5' : '12.5'}" font-weight="${isSel ? '700' : '500'}" fill="${isSel ? pal.core : '#E6ECE8'}" opacity="${isSel ? 1 : 0.85}">${escapeHtml(e.name)}</text>
+          </g>
+        `;
+      }).join('');
+
+      svg.innerHTML = defs + skyChrome + bgStarsSvg + nebulae + bridges + constellationsSvg;
+
+      svg.querySelectorAll('.constellation-group').forEach(g => {
+        g.addEventListener('click', () => {
+          state.selectedMapTheme = g.dataset.theme;
+          renameOpen = false;
+          addStarOpen = false;
+          saveState();
+          renderConstellation();
+        });
+      });
+
+      renderMapDetailCard(step);
+    }
+
+    function renderMapDetailCard(step) {
+      const box = document.getElementById('map-node-detail');
+      const name = state.selectedMapTheme;
+      const data = state.themes[name];
+      if (!data) {
+        box.innerHTML = `<p class="text-xs muted">Touche une constellation dans le ciel ci-dessus pour relire les mots qui y sont liés.</p>`;
+        return;
+      }
+
+      const pal = getAuraPalette(data.kind);
+      const wAtStep = getThemeWeightAtStep(data, step);
+
+      const renameFormHtml = renameOpen ? `
+        <div class="row-wrap" style="padding:10px 0; border-top:1px solid var(--border-soft); border-bottom:1px solid var(--border-soft);">
+          <input id="rename-theme-input" type="text" class="text-input" style="flex:1; min-width:180px; padding:8px 12px;" value="${escapeAttr(name)}" />
+          <button onclick="confirmRenameTheme()" class="btn btn-primary" style="padding:7px 14px;">Renommer</button>
+          <button onclick="toggleRenameTheme()" class="btn-text">Annuler</button>
+        </div>
+      ` : '';
+
+      const addStarFormHtml = addStarOpen ? `
+        <div class="row-wrap" style="padding:10px 0; border-top:1px solid var(--border-soft); border-bottom:1px solid var(--border-soft);">
+          <input id="add-star-input" type="text" class="text-input" style="flex:1; min-width:180px; padding:8px 12px;" placeholder="Ajouter une pensée / étoile dans « ${escapeAttr(name)} »…" />
+          <button onclick="confirmAddStar()" class="btn btn-primary" style="padding:7px 14px;">Ajouter l'étoile</button>
+          <button onclick="toggleAddStar()" class="btn-text">Annuler</button>
+        </div>
+      ` : '';
+
+      box.innerHTML = `
+        <div class="row-between">
+          <div class="row-wrap">
+            <span class="dot ${pal.dotClass}"></span>
+            <strong class="serif" style="font-size:18px;">${escapeHtml(name)}</strong>
+            <span class="text-xs muted">· ${wAtStep} étoile${wAtStep > 1 ? 's' : ''} (${SKY_PERIODS[step].label.toLowerCase()})</span>
+          </div>
+          <div class="row-wrap">
+            <button onclick="toggleRenameTheme()" class="btn-text" style="text-decoration:underline;">Renommer</button>
+            <button onclick="toggleAddStar()" class="btn-text" style="text-decoration:underline;">+ Étoile</button>
+            <button onclick="removeTheme('${escapeAttr(name)}')" class="btn-text">Retirer</button>
+          </div>
+        </div>
+
+        ${renameFormHtml}
+        ${addStarFormHtml}
+
+        <div class="stack-sm" style="gap:7px; padding-top:4px;">
+          ${data.snippets.map(s => `<p class="quote-line">« ${escapeHtml(s)} »</p>`).join('')}
+        </div>
+
+        <div class="row-wrap" style="padding-top:12px; margin-top:6px; border-top:1px solid var(--border-soft);">
+          <button onclick="openJournalFromTheme('${escapeAttr(name)}')" class="btn btn-soft" style="padding:7px 14px;">Ouvrir dans mon Journal →</button>
+          <button onclick="openLetterFromTheme('${escapeAttr(name)}')" class="btn btn-clay" style="padding:7px 14px;">Lire une lettre en écho →</button>
+        </div>
+      `;
+    }
+
+    function toggleRenameTheme() {
+      renameOpen = !renameOpen;
+      addStarOpen = false;
+      renderMapDetailCard(state.mapTimeStep);
+      if (renameOpen) {
+        const el = document.getElementById('rename-theme-input');
+        if (el) el.focus();
+      }
+    }
+
+    function confirmRenameTheme() {
+      const oldName = state.selectedMapTheme;
+      const newName = (document.getElementById('rename-theme-input').value || '').trim();
+      if (!newName || newName === oldName || state.themes[newName]) {
+        renameOpen = false;
+        renderMapDetailCard(state.mapTimeStep);
+        return;
+      }
+      // Preserve order while renaming key
+      const rebuilt = {};
+      Object.entries(state.themes).forEach(([k, v]) => {
+        rebuilt[k === oldName ? newName : k] = v;
+      });
+      state.themes = rebuilt;
+      state.selectedMapTheme = newName;
+      renameOpen = false;
+      saveState();
+      renderConstellation();
+    }
+
+    function toggleAddStar() {
+      addStarOpen = !addStarOpen;
+      renameOpen = false;
+      renderMapDetailCard(state.mapTimeStep);
+      if (addStarOpen) {
+        const el = document.getElementById('add-star-input');
+        if (el) el.focus();
+      }
+    }
+
+    function confirmAddStar() {
+      const name = state.selectedMapTheme;
+      const text = (document.getElementById('add-star-input').value || '').trim();
+      if (!text || !state.themes[name]) return;
+      const t = state.themes[name];
+      t.weight = Math.min(6, (t.weight || 1) + 1);
+      if (Array.isArray(t.history)) t.history[3] = t.weight;
+      t.snippets.unshift(text);
+      t.snippets = t.snippets.slice(0, 4);
+
+      state.journal.unshift({
+        id: 'j-' + Date.now(),
+        date: "Aujourd'hui",
+        mood: t.kind === 'gold' ? 'Joie' : 'Apaisement',
+        isLight: t.kind === 'gold',
+        text
+      });
+
+      addStarOpen = false;
+      state.mapTimeStep = 3;
+      saveState();
+      renderConstellation();
+    }
+
+    function openJournalFromTheme(themeName) {
+      const data = state.themes[themeName];
+      state.journalTab = (data && data.kind === 'gold') ? 'lights' : 'pages';
+      saveState();
+      openView('journal');
+    }
+
+    function openLetterFromTheme(themeName) {
+      const data = state.themes[themeName];
+      const target = (data && data.letterTheme) ? data.letterTheme : themeName;
+      const idx = state.letters.findIndex(l => l.theme.toLowerCase().includes(target.toLowerCase()) || target.toLowerCase().includes(l.theme.toLowerCase()));
+      state.letterIndex = idx >= 0 ? idx : 0;
+      saveState();
+      openView('letters');
+    }
+
+    function removeTheme(name) {
+      delete state.themes[name];
+      const rem = Object.keys(state.themes);
+      state.selectedMapTheme = rem[0] || null;
+      renameOpen = false;
+      addStarOpen = false;
+      saveState();
+      if (state.view === 'map') renderConstellation();
+      if (state.view === 'settings') renderSettings();
+    }
+
+    // ==================== MOMENTS DE RECUL ====================
+    let breathRunning = false, breathTimeout = null, breathCycles = 0, groundStep = 0;
+
+    function switchPauseTool(tool) {
+      ['breath', 'ground', 'release'].forEach(t => {
+        document.getElementById('pause-tool-' + t).classList.toggle('hidden', t !== tool);
+        document.getElementById('pseg-' + t).classList.toggle('active', t === tool);
+      });
+      if (tool === 'ground') renderGrounding();
+    }
+
+    function toggleBreathing() {
+      if (breathRunning) { stopBreathing(false); }
+      else {
+        breathRunning = true;
+        document.getElementById('breath-toggle-btn').textContent = 'Mettre en pause';
+        runBreathPhase(0);
+      }
+    }
+
+    function runBreathPhase(phase) {
+      if (!breathRunning) return;
+      const orb = document.getElementById('breath-orb');
+      const timer = document.getElementById('breath-timer');
+      const instr = document.getElementById('breath-instruction');
+
+      if (phase === 0) {
+        orb.style.transition = 'transform 4s ease-in-out';
+        orb.style.transform = 'scale(1.52)';
+        timer.textContent = 'Inspire';
+        instr.textContent = 'Inspire lentement par le nez pendant 4 secondes…';
+        breathTimeout = setTimeout(() => runBreathPhase(1), 4000);
+      } else if (phase === 1) {
+        timer.textContent = 'Pause';
+        instr.textContent = "Garde l'air doucement un court instant…";
+        breathTimeout = setTimeout(() => runBreathPhase(2), 2000);
+      } else {
+        orb.style.transition = 'transform 6s ease-in-out';
+        orb.style.transform = 'scale(0.94)';
+        timer.textContent = 'Expire';
+        instr.textContent = 'Relâche les épaules et expire longuement pendant 6 secondes…';
+        breathTimeout = setTimeout(() => {
+          breathCycles += 1;
+          document.getElementById('breath-cycles').textContent = `Silencieux par défaut · ${breathCycles} cycle${breathCycles > 1 ? 's' : ''} accompli${breathCycles > 1 ? 's' : ''}`;
+          runBreathPhase(0);
+        }, 6000);
+      }
+    }
+
+    function stopBreathing(resetCount) {
+      breathRunning = false;
+      clearTimeout(breathTimeout);
+      document.getElementById('breath-toggle-btn').textContent = 'Commencer';
+      const orb = document.getElementById('breath-orb');
+      orb.style.transition = 'transform 0.6s ease';
+      orb.style.transform = 'scale(1)';
+      document.getElementById('breath-timer').textContent = 'Prêt';
+      if (resetCount) {
+        breathCycles = 0;
+        document.getElementById('breath-instruction').textContent = 'Respire doucement à ton rythme (4s · 2s · 6s)';
+        document.getElementById('breath-cycles').textContent = 'Silencieux par défaut · 0 cycle accompli';
+      }
+    }
+
+    function resetBreathing() { stopBreathing(true); }
+
+    function renderGrounding() {
+      const s = GROUNDING_STEPS[groundStep];
+      document.getElementById('ground-step-label').textContent = `Étape ${groundStep + 1} sur 5 · ${s.title}`;
+      document.getElementById('ground-prompt').textContent = s.text;
+      document.getElementById('ground-hint').textContent = s.hint;
+      document.getElementById('ground-dots').innerHTML = GROUNDING_STEPS.map((_, i) =>
+        `<span class="dot ${i <= groundStep ? 'dot-sage' : 'dot-muted'}" style="opacity:${i <= groundStep ? 1 : 0.35}"></span>`
+      ).join('');
+      document.getElementById('ground-next-btn').textContent = groundStep < 4 ? 'Suivant →' : 'Terminer';
+    }
+
+    function nextGroundingStep() {
+      if (groundStep < GROUNDING_STEPS.length - 1) { groundStep += 1; renderGrounding(); }
+      else {
+        groundStep = 0;
+        document.getElementById('ground-prompt').textContent = "Merci d'avoir pris ce temps pour revenir à toi. Reste ici autant que nécessaire.";
+        document.getElementById('ground-hint').textContent = "Tu peux recommencer ou retrouver doucement ton espace.";
+        document.getElementById('ground-next-btn').textContent = 'Recommencer';
+      }
+    }
+
+    function resetGrounding() { groundStep = 0; renderGrounding(); }
+
+    function releaseOverflow() {
+      const input = document.getElementById('release-input');
+      if (!input.value.trim()) return;
+      input.classList.add('fade-vanish');
+      document.getElementById('release-status').textContent = "C'est déposé et effacé. Aucune trace n'a été conservée.";
+      setTimeout(() => { input.value = ''; input.classList.remove('fade-vanish'); }, 850);
+    }
+
+    // ==================== INTIMATE LETTERS (PONT HUMAIN) ====================
+    function toggleWriteLetter() {
+      document.getElementById('write-letter-sheet').classList.toggle('hidden');
+    }
+
+    function publishLetter() {
+      const text = document.getElementById('new-letter-text').value.trim();
+      const theme = document.getElementById('new-letter-theme').value;
+      if (!text) return;
+      state.letters.unshift({ id: 'l-' + Date.now(), theme, author: "Aujourd'hui · Anonyme", text, resonated: true });
+      state.letterIndex = 0;
+      state.humanMoments += 2;
+      document.getElementById('new-letter-text').value = '';
+      document.getElementById('write-letter-sheet').classList.add('hidden');
+      saveState();
+      renderLetters();
+    }
+
+    function prevLetter() {
+      state.letterIndex = (state.letterIndex - 1 + state.letters.length) % state.letters.length;
+      saveState();
+      renderLetters();
+    }
+
+    function nextLetter() {
+      state.letterIndex = (state.letterIndex + 1) % state.letters.length;
+      saveState();
+      renderLetters();
+    }
+
+    function toggleLetterResonance() {
+      const letter = state.letters[state.letterIndex];
+      if (!letter) return;
+      letter.resonated = !letter.resonated;
+      if (letter.resonated) state.humanMoments += 1;
+      saveState();
+      renderLetters();
+    }
+
+    function renderLetters() {
+      const letter = state.letters[state.letterIndex] || state.letters[0];
+      const stage = document.getElementById('letter-stage');
+      stage.innerHTML = `
+        <div>
+          <div class="letter-meta">
+            <span class="letter-theme">${escapeHtml(letter.theme)}</span>
+            <span>${escapeHtml(letter.author)}</span>
+          </div>
+          <p class="letter-body">« ${escapeHtml(letter.text)} »</p>
+        </div>
+        <div class="letter-footer">
+          <button onclick="toggleLetterResonance()" class="btn ${letter.resonated ? 'btn-clay' : 'btn-outline'}">
+            ${letter.resonated ? '✦ Ça me parle (écho envoyé)' : '✦ Ça me parle'}
+          </button>
+          <span class="text-xs muted">Lecture intime · Zéro compteur public</span>
+        </div>
+      `;
+      document.getElementById('letter-counter').textContent = `Lettre ${state.letterIndex + 1} sur ${state.letters.length}`;
+    }
+
+    // ==================== SALONS CALMES ====================
+    function openSalon(id) {
+      const salon = state.salons.find(s => s.id === id);
+      if (!salon) return;
+      if (!salon.joined) {
+        salon.joined = true;
+        salon.members = Math.min(salon.max, salon.members + 1);
+        state.humanMoments += 2;
+      }
+      state.activeSalonId = id;
+      saveState();
+      renderSalons();
+    }
+
+    function closeSalon() { state.activeSalonId = null; saveState(); renderSalons(); }
+
+    function sendSalonMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('salon-input');
+      const text = input.value.trim();
+      if (!text || !state.activeSalonId) return;
+      const salon = state.salons.find(s => s.id === state.activeSalonId);
+      if (!salon) return;
+      salon.messages.push({ author: 'Toi · Anonyme', text });
+      state.humanMoments += 1;
+      input.value = '';
+      saveState();
+      renderSalons();
+    }
+
+    function renderSalons() {
+      const list = document.getElementById('salons-list');
+      const room = document.getElementById('salon-room');
+      const active = state.salons.find(s => s.id === state.activeSalonId);
+
+      list.classList.toggle('hidden', !!active);
+      room.classList.toggle('hidden', !active);
+
+      if (!active) {
+        list.innerHTML = state.salons.map(s => `
+          <button onclick="openSalon('${s.id}')" class="card row-between" style="text-align:left; width:100%; cursor:pointer;">
+            <div class="stack-sm" style="gap:3px;">
+              <span class="text-xs sage-text" style="font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">${escapeHtml(s.theme)} · ${s.members}/${s.max} personnes</span>
+              <strong class="serif" style="font-size:17px;">${escapeHtml(s.title)}</strong>
+            </div>
+            <span class="sage-text" style="font-size:13px; font-weight:600;">${s.joined ? 'Entrer →' : 'Rejoindre →'}</span>
+          </button>
+        `).join('');
+      } else {
+        document.getElementById('salon-room-title').textContent = active.title;
+        document.getElementById('salon-room-meta').textContent = `${active.members} personnes · Charte d'écoute bienveillante`;
+        document.getElementById('salon-entries').innerHTML = active.messages.map(m => `
+          <div class="salon-entry">
+            <div class="text-xs sage-text" style="font-weight:600; margin-bottom:4px;">${escapeHtml(m.author)}</div>
+            <p class="serif" style="font-size:15px; line-height:1.65;">${escapeHtml(m.text)}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ==================== 1-A-1 CHOISI ====================
+    function togglePair(id) {
+      const p = state.pairs.find(x => x.id === id);
+      if (!p) return;
+      p.requested = !p.requested;
+      if (p.requested) state.humanMoments += 2;
+      saveState();
+      renderPairs();
+    }
+
+    function renderPairs() {
+      document.getElementById('pairs-list').innerHTML = state.pairs.map(p => `
+        <div class="paper-sheet stack-sm" style="padding:24px 26px;">
+          <div class="row-between">
+            <strong class="serif" style="font-size:17px;">${escapeHtml(p.alias)}</strong>
+            <div class="row-wrap">${p.themes.map(t => `<span class="text-xs sage-text" style="font-weight:600;">· ${escapeHtml(t)}</span>`).join('')}</div>
+          </div>
+          <p class="text-sm muted" style="line-height:1.65;">${escapeHtml(p.note)}</p>
+          <div style="padding-top:8px;">
+            <button onclick="togglePair('${p.id}')" class="btn ${p.requested ? 'btn-clay' : 'btn-primary'}">
+              ${p.requested ? 'Invitation envoyée · En attente de consentement mutuel' : 'Proposer un échange doux'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== PRESENCE & SETTINGS ====================
+    function setPresence(mode) {
+      state.presence = mode;
+      saveState();
+      updateHeaderPresence();
+      if (state.view === 'settings') renderSettings();
+      if (state.view === 'home') renderHome();
+      if (state.view === 'aelya') renderAelya();
+    }
+
+    function setTone(t) { state.tone = t; saveState(); renderSettings(); }
+    function toggleResearch(checked) { state.researchOptIn = checked; saveState(); }
+
+    function checkFadeBanner() {
+      const show = state.presence === 'actif' && !state.fadeDismissed && state.humanMoments >= 2;
+      document.getElementById('fade-banner').classList.toggle('hidden', !show);
+    }
+
+    function dismissFade() {
+      state.fadeDismissed = true;
+      saveState();
+      document.getElementById('fade-banner').classList.add('hidden');
+    }
+
+    function updateHeaderPresence() {
+      const label = document.getElementById('presence-label');
+      const dot = document.getElementById('presence-dot');
+      if (state.presence === 'actif') {
+        label.textContent = 'Compagnon actif';
+        dot.className = 'dot dot-sage';
+      } else if (state.presence === 'discret') {
+        label.textContent = 'Compagnon discret';
+        dot.className = 'dot dot-clay';
+      } else {
+        label.textContent = 'Veille silencieuse';
+        dot.className = 'dot dot-muted';
+      }
+    }
+
+    function renderSettings() {
+      ['actif', 'discret', 'veille'].forEach(m => {
+        document.getElementById('pres-' + m).classList.toggle('active', state.presence === m);
+      });
+      ['doux', 'sobre', 'poetique'].forEach(t => {
+        document.getElementById('tone-' + t).classList.toggle('active', state.tone === t);
+      });
+
+      const total = Math.max(1, state.aiMoments + state.humanMoments);
+      const aiPct = Math.round((state.aiMoments / total) * 100);
+      document.getElementById('balance-bar-ai').style.width = aiPct + '%';
+      document.getElementById('balance-bar-human').style.width = (100 - aiPct) + '%';
+      document.getElementById('balance-summary').textContent = `${state.aiMoments} IA · ${state.humanMoments} humain`;
+
+      const names = Object.keys(state.themes);
+      document.getElementById('memory-themes-list').innerHTML = names.length
+        ? names.map(n => `
+            <span class="chip" style="display:inline-flex; align-items:center; gap:6px; cursor:default;">
+              ${escapeHtml(n)}
+              <button onclick="removeTheme('${escapeAttr(n)}')" style="border:none; background:none; color:var(--muted); font-weight:700; cursor:pointer; padding:0;">×</button>
+            </span>
+          `).join('')
+        : `<span class="text-xs muted">Aucun repère mémorisé.</span>`;
+
+      document.getElementById('research-optin').checked = !!state.researchOptIn;
+    }
+
+    function exportUserData() {
+      const payload = {
+        projet: 'Aelya (Prototype autonome Phase 1)',
+        exportedAt: new Date().toISOString(),
+        preferences: { presence: state.presence, tone: state.tone, researchOptIn: state.researchOptIn },
+        cartographie: state.themes,
+        journal: state.journal
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'aelya-mes-donnees.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function wipeAllData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = createDefaultState();
+      saveState();
+      applyTheme();
+      updateHeaderPresence();
+      renderView();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    // ==================== INIT ====================
+    applyTheme();
+    updateHeaderPresence();
+    switchPauseTool('breath');
+    renderView();
+  </script>
+</body>
+</html>
